@@ -2908,18 +2908,6 @@
           "compute": "@/1000"
         },
         {
-          "name": "QSFP_U1_TEMP",
-          "sysfsPath": "/run/devmap/sensors/QSFP_TSENSOR/temp1_input",
-          "type": 3,
-          "thresholds": {
-            "upperCriticalVal": 75,
-            "maxAlarmVal": 70,
-            "minAlarmVal": 0,
-            "lowerCriticalVal": -5
-          },
-          "compute": "@/1000"
-        },
-        {
           "name": "OSFP_U239_XP12R0V",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in0_input",
           "type": 1,
@@ -2988,6 +2976,24 @@
             "maxAlarmVal": 1.155,
             "minAlarmVal": 1.045,
             "lowerCriticalVal": 0.99
+          },
+          "compute": "@/1000"
+        }
+      ]
+    },
+    {
+      "slotPath": "/OSFP_SLOT@0/QSFP_SLOT@0",
+      "pmUnitName": "PIC_T",
+      "sensors": [
+        {
+          "name": "QSFP_U1_TEMP",
+          "sysfsPath": "/run/devmap/sensors/QSFP_TSENSOR/temp1_input",
+          "type": 3,
+          "thresholds": {
+            "upperCriticalVal": 75,
+            "maxAlarmVal": 70,
+            "minAlarmVal": 0,
+            "lowerCriticalVal": -5
           },
           "compute": "@/1000"
         }

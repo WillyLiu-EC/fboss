@@ -406,14 +406,14 @@
               "name": "mcb_eeprom1_wp",
               "mode": "rw",
               "regAddr": "0x06",
-              "description": "MCB BIOS EERPOM write protect."
+              "description": "MCB BIOS EEPROM write protect."
             },
             {
               "name": "mcb_eeprom2_wp",
               "mode": "rw",
               "regAddr": "0x06",
               "bitOffset": 1,
-              "description": "FBOSS EERPOM write protect"
+              "description": "FBOSS EEPROM write protect."
             },
             {
               "name": "pwr_brick1_pwrok",
@@ -1534,7 +1534,7 @@
               "name": "version_id",
               "regAddr": "0x00",
               "bitOffset": 4,
-              "numBits": 3,
+              "numBits": 4,
               "description": "Hardware version ID"
             },
             {
@@ -1565,14 +1565,14 @@
               "name": "nfc_cpld_irq",
               "regAddr": "0x14",
               "bitOffset": 3,
-              "description": "NFC IRQ Status. 0: Interrupt 1: Not Interrupt"
+              "description": "NFC IRQ status. 0 interrupt, 1 not interrupt"
             },
             {
               "name": "cpld_nfc_reset_l",
               "mode": "rw",
-              "regAddr": "0xb0",
+              "regAddr": "0xB0",
               "bitOffset": 3,
-              "description": "NFC Reset Control. 0: Reset 1: Not Reset"
+              "description": "NFC reset control. 0 reset, 1 not reset"
             }
           ]
         },

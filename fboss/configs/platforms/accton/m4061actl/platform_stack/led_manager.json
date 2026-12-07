@@ -109,7 +109,7 @@
       "fruType": "SMB",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_l_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_l_to_mcb_pwrok",
           "desiredValue": 1
         }
       }
@@ -119,7 +119,7 @@
       "fruType": "SMB",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_r_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_r_to_mcb_pwrok",
           "desiredValue": 1
         }
       }
