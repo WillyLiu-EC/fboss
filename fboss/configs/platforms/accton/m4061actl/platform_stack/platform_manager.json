@@ -66,6 +66,15 @@
       },
       "pmUnitName": "PIC"
     },
+    "QSFP_SLOT": {
+      "numOutgoingI2cBuses": 2,
+      "idpromConfig": {
+        "busName": "INCOMING@0",
+        "address": "0x51",
+        "kernelDeviceName": "24c02"
+      },
+      "pmUnitName": "PIC_T"
+    },
     "FAN_SLOT": {
       "numOutgoingI2cBuses": 0,
       "pmUnitName": "FAN"
@@ -165,6 +174,11 @@
               "pmUnitScopedName": "MCB_GPIO_CHIP_1",
               "deviceName": "gpiochip",
               "csrOffset": "0x0400"
+            },
+            {
+              "pmUnitScopedName": "OSFP_DOM_GPIO_CHIP_1",
+              "deviceName": "gpiochip",
+              "csrOffset": "0x51000"
             }
           ],
           "spiMasterConfigs": [
@@ -432,33 +446,33 @@
               "description": "Hot swap 51v power good"
             },
             {
-              "name": "scm_0_pwrok",
+              "name": "scm_to_mcb_pwrok0",
               "regAddr": "0x0C",
-              "description": "SCM 0 power good"
+              "description": "SCM to MCB power good 0"
             },
             {
-              "name": "scm_1_pwrok",
+              "name": "scm_to_mcb_pwrok1",
               "regAddr": "0x0C",
               "bitOffset": 1,
-              "description": "SCM 1 power good"
+              "description": "SCM to MCB power good 1"
             },
             {
-              "name": "smb_l_pwrok",
+              "name": "smb_l_to_mcb_pwrok",
               "regAddr": "0x0C",
               "bitOffset": 2,
-              "description": "SMB left power good"
+              "description": "SMB left to MCB power good"
             },
             {
-              "name": "smb_r_pwrok",
+              "name": "smb_r_to_mcb_pwrok",
               "regAddr": "0x0C",
               "bitOffset": 3,
-              "description": "SMB right power good"
+              "description": "SMB right to MCB power good"
             },
             {
-              "name": "osfp_pwrok",
+              "name": "osfp_to_mcb_pwrok",
               "regAddr": "0x0C",
               "bitOffset": 4,
-              "description": "OSFP power good"
+              "description": "OSFP to MCB power good"
             },
             {
               "name": "come_pwrok",
@@ -598,7 +612,7 @@
             {
               "name": "board_id",
               "regAddr": "0x00",
-              "numBits": 3,
+              "numBits": 4,
               "description": "Board ID"
             },
             {
@@ -657,7 +671,7 @@
               "mode": "rw",
               "regAddr": "0x10",
               "bitOffset": 3,
-              "description": "NVME SSD reset. 0 reset, 1 normal"
+              "description": "NVMe SSD reset. 0 reset, 1 normal"
             },
             {
               "name": "cpld_ucd_rst",
@@ -741,7 +755,7 @@
               "name": "come_xp12r0v_pwrok",
               "regAddr": "0x2A",
               "bitOffset": 6,
-              "description": "COMe XP12P0 power good. 0 fail, 1 good"
+              "description": "COMe XP12R0V power good. 0 fail, 1 good"
             },
             {
               "name": "sty_oob_xp1r1v_pwrok",
@@ -753,7 +767,7 @@
               "name": "pcie_gen4_los_sta",
               "regAddr": "0x2D",
               "bitOffset": 1,
-              "description": "PCIe Gen4 loss of signal status.  0 clock lost, 1 normal"
+              "description": "PCIe Gen4 loss of signal status. 0 clock lost, 1 normal"
             },
             {
               "name": "iob_i2c_scm_rdy_sta",
@@ -762,7 +776,7 @@
               "description": "IOB I2C SCM ready status. 0 not ready, 1 ready"
             },
             {
-              "name": "r_rt_sta",
+              "name": "rt_sta",
               "regAddr": "0x2D",
               "bitOffset": 6,
               "description": "Retimer interrupt. 0 event, 1 normal"
@@ -780,7 +794,7 @@
               "description": "SCM power good status. 0 fail, 1 good"
             },
             {
-              "name": "mcb_pwr_ok",
+              "name": "mcb_pwrok",
               "regAddr": "0x30",
               "bitOffset": 2,
               "description": "MCB power good status. 0 fail, 1 good"
@@ -789,13 +803,13 @@
               "name": "bmc_rdy_sta",
               "regAddr": "0x30",
               "bitOffset": 5,
-              "description": "BMC ready status. 0 normal, 1 event"
+              "description": "BMC ready status. 0 not ready, 1 ready"
             },
             {
               "name": "scm_eeprom_wp",
               "mode": "rw",
               "regAddr": "0xB1",
-              "description": "SCM EEPROM  write protect."
+              "description": "SCM EEPROM write protect."
             },
             {
               "name": "oob_eeprom_sel",
@@ -808,8 +822,8 @@
               "name": "scm_chassis_eeprom_wp",
               "mode": "rw",
               "regAddr": "0xB1",
-              "bitOffset": 1,
-              "description": "SCM CHASSIS EEPROM write protect."
+              "bitOffset": 3,
+              "description": "SCM chassis EEPROM write protect."
             }
           ]
         },
@@ -1563,18 +1577,6 @@
           ]
         },
         {
-          "busName": "INCOMING@2",
-          "address": "0x24",
-          "kernelDeviceName": "ds280df810",
-          "pmUnitScopedName": "QSFP_RETIMER1"
-        },
-        {
-          "busName": "INCOMING@2",
-          "address": "0x18",
-          "kernelDeviceName": "ds280df810",
-          "pmUnitScopedName": "QSFP_RETIMER2"
-        },
-        {
           "busName": "OSFP_MUX@0",
           "address": "0x20",
           "kernelDeviceName": "mp2891",
@@ -1597,18 +1599,38 @@
           "address": "0x1f",
           "kernelDeviceName": "adc128d818",
           "pmUnitScopedName": "OSFP_VMON"
-        },
+        }
+      ],
+      "outgoingSlotConfigs": {
+        "QSFP_SLOT@0": {
+          "slotType": "QSFP_SLOT",
+          "outgoingI2cBusNames": [
+            "OSFP_MUX@3",
+            "INCOMING@2"
+          ]
+        }
+      }
+    },
+    "PIC_T": {
+      "pluggedInSlotType": "QSFP_SLOT",
+      "i2cDeviceConfigs": [
         {
-          "busName": "OSFP_MUX@3",
-          "address": "0x51",
-          "kernelDeviceName": "24c02",
-          "pmUnitScopedName": "QSFP_EEPROM"
-        },
-        {
-          "busName": "OSFP_MUX@3",
+          "busName": "INCOMING@0",
           "address": "0x48",
           "kernelDeviceName": "tmp1075",
           "pmUnitScopedName": "QSFP_TSENSOR"
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x24",
+          "kernelDeviceName": "ds280df810",
+          "pmUnitScopedName": "QSFP_RETIMER1"
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x18",
+          "kernelDeviceName": "ds280df810",
+          "pmUnitScopedName": "QSFP_RETIMER2"
         }
       ]
     }
@@ -1622,7 +1644,7 @@
     "/run/devmap/eeproms/COME_EEPROM": "/SCM_SLOT@0/COMESE_SLOT@0/[IDPROM]",
     "/run/devmap/eeproms/OSFP_EEPROM": "/OSFP_SLOT@0/[IDPROM]",
     "/run/devmap/eeproms/CHASSIS_EEPROM": "/SCM_SLOT@0/[CHASSIS_EEPROM]",
-    "/run/devmap/eeproms/QSFP_EEPROM": "/OSFP_SLOT@0/[QSFP_EEPROM]",
+    "/run/devmap/eeproms/QSFP_EEPROM": "/OSFP_SLOT@0/QSFP_SLOT@0/[IDPROM]",
     "/run/devmap/sensors/CPU_CORE_TEMP": "/[CPU_CORE_TEMP]",
     "/run/devmap/sensors/MCB_TSENSOR1": "/[MCB_TSENSOR1]",
     "/run/devmap/sensors/MCB_TSENSOR2": "/[MCB_TSENSOR2]",
@@ -1702,9 +1724,9 @@
     "/run/devmap/sensors/OSFP_TSENSOR1": "/OSFP_SLOT@0/[OSFP_TSENSOR1]",
     "/run/devmap/sensors/OSFP_TSENSOR2": "/OSFP_SLOT@0/[OSFP_TSENSOR2]",
     "/run/devmap/sensors/OSFP_VMON": "/OSFP_SLOT@0/[OSFP_VMON]",
-    "/run/devmap/sensors/QSFP_TSENSOR": "/OSFP_SLOT@0/[QSFP_TSENSOR]",
-    "/run/devmap/rtms/rtm_ctrl_1": "/OSFP_SLOT@0/[QSFP_RETIMER1]",
-    "/run/devmap/rtms/rtm_ctrl_2": "/OSFP_SLOT@0/[QSFP_RETIMER2]",
+    "/run/devmap/sensors/QSFP_TSENSOR": "/OSFP_SLOT@0/QSFP_SLOT@0/[QSFP_TSENSOR]",
+    "/run/devmap/rtms/rtm_ctrl_1": "/OSFP_SLOT@0/QSFP_SLOT@0/[QSFP_RETIMER1]",
+    "/run/devmap/rtms/rtm_ctrl_2": "/OSFP_SLOT@0/QSFP_SLOT@0/[QSFP_RETIMER2]",
     "/run/devmap/cplds/MCB_CPLD": "/[MCB_CPLD]",
     "/run/devmap/cplds/SCM_CPLD": "/SCM_SLOT@0/[SCM_CPLD]",
     "/run/devmap/cplds/SMB_R_CPLD": "/SMB_R_SLOT@0/[SMB_R_CPLD]",
@@ -1716,6 +1738,7 @@
     "/run/devmap/inforoms/OSFP_DOM_INFO_ROM": "/[OSFP_DOM_INFO_ROM]",
     "/run/devmap/watchdogs/FAN_WATCHDOG": "/SCM_SLOT@0/[SCM_FAN_CPLD]",
     "/run/devmap/gpiochips/MCB_GPIO_CHIP_1": "/[MCB_GPIO_CHIP_1]",
+    "/run/devmap/gpiochips/OSFP_DOM_GPIO_CHIP_1": "/[OSFP_DOM_GPIO_CHIP_1]",
     "/run/devmap/flashes/MCB_SPI_MASTER_1_DEVICE_1": "/[MCB_SPI_MASTER_1_DEVICE_1]",
     "/run/devmap/flashes/MCB_SPI_MASTER_2_DEVICE_1": "/[MCB_SPI_MASTER_2_DEVICE_1]",
     "/run/devmap/flashes/MCB_SPI_MASTER_3_DEVICE_1": "/[MCB_SPI_MASTER_3_DEVICE_1]",

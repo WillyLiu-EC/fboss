@@ -28,7 +28,7 @@
       "pwmMax": 40,
       "fanPresentVal": 1,
       "fanMissingVal": 0,
-      "rpmMin": 1500
+      "rpmMin": 3384
     },
     {
       "fanName": "FAN_2",
@@ -41,7 +41,7 @@
       "pwmMax": 40,
       "fanPresentVal": 1,
       "fanMissingVal": 0,
-      "rpmMin": 1500
+      "rpmMin": 3384
     }
   ],
   "zones": [

@@ -16,7 +16,12 @@
           "commandType": "flashrom",
           "flashromArgs": {
             "programmer_type": "internal",
-            "flashromExtraArgs": ["--ifd", "-i", "bios", "--noverify-all"]
+            "flashromExtraArgs": [
+              "--ifd",
+              "-i",
+              "bios",
+              "--noverify-all"
+            ]
           }
         }
       ],
@@ -24,14 +29,22 @@
         "commandType": "flashrom",
         "flashromArgs": {
           "programmer_type": "internal",
-          "flashromExtraArgs": ["--ifd", "-i", "bios"]
+          "flashromExtraArgs": [
+            "--ifd",
+            "-i",
+            "bios"
+          ]
         }
       },
       "verify": {
         "commandType": "flashrom",
         "flashromArgs": {
           "programmer_type": "internal",
-          "flashromExtraArgs": ["--ifd", "-i", "bios"]
+          "flashromExtraArgs": [
+            "--ifd",
+            "-i",
+            "bios"
+          ]
         }
       },
       "postUpgrade": [
@@ -366,7 +379,7 @@
       },
       "priority": 6
     },
-    "smb_left_cpld": {
+    "smb_l_cpld": {
       "preUpgrade": [
         {
           "commandType": "gpioset",
@@ -454,7 +467,7 @@
       },
       "priority": 7
     },
-    "smb_right_cpld": {
+    "smb_r_cpld": {
       "preUpgrade": [
         {
           "commandType": "gpioset",

@@ -25,21 +25,21 @@
   },
   "fruConfigs": [
     {
-      "fruName": "SCM_PG_0",
+      "fruName": "SCM_TO_MCB_PG0",
       "fruType": "SCM",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/scm0_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/scm_to_mcb_pwrok0",
           "desiredValue": 1
         }
       }
     },
     {
-      "fruName": "SCM_PG_1",
+      "fruName": "SCM_TO_MCB_PG1",
       "fruType": "SCM",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/scm1_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/scm_to_mcb_pwrok1",
           "desiredValue": 1
         }
       }
@@ -69,7 +69,7 @@
       "fruType": "PSU",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick1_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick1_pwrok",
           "desiredValue": 1
         }
       }
@@ -79,7 +79,7 @@
       "fruType": "PSU",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick2_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick2_pwrok",
           "desiredValue": 1
         }
       }
@@ -89,7 +89,7 @@
       "fruType": "PSU",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick3_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick3_pwrok",
           "desiredValue": 1
         }
       }
@@ -99,27 +99,27 @@
       "fruType": "PSU",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick4_pg",
-          "desiredValue": 1
-        }
-      }
-    },
-      {
-      "fruName": "SMB LEFT",
-      "fruType": "SMB",
-      "presenceDetection": {
-        "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_left_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/pwr_brick4_pwrok",
           "desiredValue": 1
         }
       }
     },
     {
-      "fruName": "SMB RIGHT",
+      "fruName": "SMB_L",
       "fruType": "SMB",
       "presenceDetection": {
         "sysfsFileHandle": {
-          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_right_pg",
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_l_pg",
+          "desiredValue": 1
+        }
+      }
+    },
+    {
+      "fruName": "SMB_R",
+      "fruType": "SMB",
+      "presenceDetection": {
+        "sysfsFileHandle": {
+          "presenceFilePath": "/run/devmap/cplds/MCB_CPLD/smb_r_pg",
           "desiredValue": 1
         }
       }
