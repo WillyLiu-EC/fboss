@@ -280,7 +280,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "MCB_U11_XP51R0V_SNS",
+          "name": "MCB_U11_XP51R0V_SNS_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in0_input",
           "type": 1,
           "thresholds": {
@@ -292,7 +292,7 @@
           "compute": "27*@/1000"
         },
         {
-          "name": "MCB_U11_XP51R0V_FUZE",
+          "name": "MCB_U11_XP51R0V_FUZE_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in1_input",
           "type": 1,
           "thresholds": {
@@ -304,7 +304,7 @@
           "compute": "27*@/1000"
         },
         {
-          "name": "MCB_U11_XP12R0V_STY",
+          "name": "MCB_U11_XP12R0V_STY_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in2_input",
           "type": 1,
           "thresholds": {
@@ -316,7 +316,7 @@
           "compute": "6.36*@/1000"
         },
         {
-          "name": "MCB_U11_XP12R0V",
+          "name": "MCB_U11_XP12R0V_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in3_input",
           "type": 1,
           "thresholds": {
@@ -328,7 +328,7 @@
           "compute": "6.36*@/1000"
         },
         {
-          "name": "MCB_U11_XP3R3V_STANDBY",
+          "name": "MCB_U11_XP3R3V_STANDBY_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in4_input",
           "type": 1,
           "thresholds": {
@@ -340,7 +340,7 @@
           "compute": "1.732*@/1000"
         },
         {
-          "name": "MCB_U11_XP3R3V_AON",
+          "name": "MCB_U11_XP3R3V_AON_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in5_input",
           "type": 1,
           "thresholds": {
@@ -352,7 +352,7 @@
           "compute": "1.732*@/1000"
         },
         {
-          "name": "MCB_U11_XP5R0V_STY",
+          "name": "MCB_U11_XP5R0V_STY_VOUT",
           "sysfsPath": "/run/devmap/sensors/MCB_VMON/in6_input",
           "type": 1,
           "thresholds": {
@@ -369,6 +369,18 @@
       "slotPath": "/SCM_SLOT@0",
       "pmUnitName": "SCM",
       "sensors": [
+        {
+          "name": "SCM_E1S_NVME_SSD",
+          "sysfsPath": "/run/devmap/sensors/SCM_E1S_NVME_SSD/temp1_input",
+          "type": 3,
+          "thresholds": {
+            "upperCriticalVal": 65,
+            "maxAlarmVal": 60,
+            "minAlarmVal": 0,
+            "lowerCriticalVal": -5
+          },
+          "compute": "@/1000"
+        },
         {
           "name": "SCM_U112_XP12R0V_COME_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_COME_EFUSE/in3_input",
@@ -466,7 +478,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U1_XP12R0V_STY_BMC",
+          "name": "SCM_U1_XP12R0V_STY_BMC_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in0_input",
           "type": 1,
           "thresholds": {
@@ -478,7 +490,7 @@
           "compute": "11*@/1000"
         },
         {
-          "name": "SCM_U1_XP3R3V_STY_BMC",
+          "name": "SCM_U1_XP3R3V_STY_BMC_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in1_input",
           "type": 1,
           "thresholds": {
@@ -490,7 +502,7 @@
           "compute": "(5/3)*@/1000"
         },
         {
-          "name": "SCM_U1_XP3R3V_STY_CAN",
+          "name": "SCM_U1_XP3R3V_STY_CAN_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in2_input",
           "type": 1,
           "thresholds": {
@@ -502,7 +514,7 @@
           "compute": "(5/3)*@/1000"
         },
         {
-          "name": "SCM_U1_XP5R0V_STY",
+          "name": "SCM_U1_XP5R0V_STY_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in3_input",
           "type": 1,
           "thresholds": {
@@ -514,7 +526,7 @@
           "compute": "5.7*@/1000"
         },
         {
-          "name": "SCM_U1_XP1R8V_STY_BMC",
+          "name": "SCM_U1_XP1R8V_STY_BMC_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in4_input",
           "type": 1,
           "thresholds": {
@@ -526,7 +538,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U1_XP2R5V_STY_OOB",
+          "name": "SCM_U1_XP2R5V_STY_OOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in5_input",
           "type": 1,
           "thresholds": {
@@ -538,7 +550,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SCM_U1_XP1R5V_STY_OOB",
+          "name": "SCM_U1_XP1R5V_STY_OOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in6_input",
           "type": 1,
           "thresholds": {
@@ -550,7 +562,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U1_XP1R1V_STY_OOB",
+          "name": "SCM_U1_XP1R1V_STY_OOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON1/in7_input",
           "type": 1,
           "thresholds": {
@@ -562,7 +574,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U4_XP5R0V_SCM",
+          "name": "SCM_U4_XP5R0V_SCM_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in0_input",
           "type": 1,
           "thresholds": {
@@ -574,7 +586,7 @@
           "compute": "5.7*@/1000"
         },
         {
-          "name": "SCM_U4_XP3R3V_SCM",
+          "name": "SCM_U4_XP3R3V_SCM_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in1_input",
           "type": 1,
           "thresholds": {
@@ -586,7 +598,7 @@
           "compute": "(5/3)*@/1000"
         },
         {
-          "name": "SCM_U4_XP1R0V_IOB",
+          "name": "SCM_U4_XP1R0V_IOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in2_input",
           "type": 1,
           "thresholds": {
@@ -598,7 +610,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U4_XP1R2V_IOB",
+          "name": "SCM_U4_XP1R2V_IOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in3_input",
           "type": 1,
           "thresholds": {
@@ -610,7 +622,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U4_XP1R8V_IOB",
+          "name": "SCM_U4_XP1R8V_IOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in4_input",
           "type": 1,
           "thresholds": {
@@ -622,7 +634,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U4_XP3R3V_IOB",
+          "name": "SCM_U4_XP3R3V_IOB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in5_input",
           "type": 1,
           "thresholds": {
@@ -634,7 +646,7 @@
           "compute": "(5/3)*@/1000"
         },
         {
-          "name": "SCM_U4_XP3R3V_I210",
+          "name": "SCM_U4_XP3R3V_I210_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in6_input",
           "type": 1,
           "thresholds": {
@@ -646,7 +658,7 @@
           "compute": "(5/3)*@/1000"
         },
         {
-          "name": "SCM_U4_XP3R3V_SSD",
+          "name": "SCM_U4_XP3R3V_SSD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON2/in7_input",
           "type": 1,
           "thresholds": {
@@ -658,7 +670,7 @@
           "compute": "(5/3)*@/1000"
         },
         {
-          "name": "SCM_U7_XP12R0V_SSD",
+          "name": "SCM_U7_XP12R0V_SSD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in0_input",
           "type": 1,
           "thresholds": {
@@ -670,7 +682,7 @@
           "compute": "11*@/1000"
         },
         {
-          "name": "SCM_U7_XP1R8V_SCM",
+          "name": "SCM_U7_XP1R8V_SCM_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in1_input",
           "type": 1,
           "thresholds": {
@@ -682,7 +694,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U7_XP1R2V_RT",
+          "name": "SCM_U7_XP1R2V_RT_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in2_input",
           "type": 1,
           "thresholds": {
@@ -694,7 +706,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U7_XP0R9V_RT",
+          "name": "SCM_U7_XP0R9V_RT_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in3_input",
           "type": 1,
           "thresholds": {
@@ -706,7 +718,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SCM_U7_XP5R0V_USB",
+          "name": "SCM_U7_XP5R0V_USB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in4_input",
           "type": 1,
           "thresholds": {
@@ -718,7 +730,7 @@
           "compute": "5.7*@/1000"
         },
         {
-          "name": "SCM_U7_XP5R0V_COME",
+          "name": "SCM_U7_XP5R0V_COME_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in5_input",
           "type": 1,
           "thresholds": {
@@ -730,7 +742,7 @@
           "compute": "5.7*@/1000"
         },
         {
-          "name": "SCM_U7_XP3R3V_PROT",
+          "name": "SCM_U7_XP3R3V_PROT_VOUT",
           "sysfsPath": "/run/devmap/sensors/SCM_VMON3/in6_input",
           "type": 1,
           "thresholds": {
@@ -1594,7 +1606,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP1R2V_SMB",
+          "name": "SMB_L_U5_XP1R2V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in0_input",
           "type": 1,
           "thresholds": {
@@ -1606,7 +1618,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP0R8V_TH6C_VDDA",
+          "name": "SMB_L_U5_XP0R8V_TH6C_VDDA_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in1_input",
           "type": 1,
           "thresholds": {
@@ -1618,7 +1630,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_0",
+          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_0_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in2_input",
           "type": 1,
           "thresholds": {
@@ -1630,7 +1642,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_1",
+          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in3_input",
           "type": 1,
           "thresholds": {
@@ -1642,7 +1654,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_2",
+          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in4_input",
           "type": 1,
           "thresholds": {
@@ -1654,7 +1666,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_3",
+          "name": "SMB_L_U5_XP0R9V_TH6C_PVDD_3_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in5_input",
           "type": 1,
           "thresholds": {
@@ -1666,7 +1678,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U5_XP3R3V_SMB",
+          "name": "SMB_L_U5_XP3R3V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in6_input",
           "type": 1,
           "thresholds": {
@@ -1678,7 +1690,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_L_U5_XP3R3V_POWER_STAGE",
+          "name": "SMB_L_U5_XP3R3V_POWER_STAGE_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON1/in7_input",
           "type": 1,
           "thresholds": {
@@ -1690,7 +1702,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_L_U7_XP1R5V_TH6C_PVDD",
+          "name": "SMB_L_U7_XP1R5V_TH6C_PVDD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in0_input",
           "type": 1,
           "thresholds": {
@@ -1702,7 +1714,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U7_XP1R5V_TH6C_RVDD_0",
+          "name": "SMB_L_U7_XP1R5V_TH6C_RVDD_0_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in1_input",
           "type": 1,
           "thresholds": {
@@ -1714,7 +1726,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U7_XP1R5V_TH6C_RVDD_1",
+          "name": "SMB_L_U7_XP1R5V_TH6C_RVDD_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in2_input",
           "type": 1,
           "thresholds": {
@@ -1726,7 +1738,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U7_XP1R5V_TH6C_AVDD",
+          "name": "SMB_L_U7_XP1R5V_TH6C_AVDD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in3_input",
           "type": 1,
           "thresholds": {
@@ -1738,7 +1750,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U7_XP1R5V_TH6C_PB_AVDD",
+          "name": "SMB_L_U7_XP1R5V_TH6C_PB_AVDD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in4_input",
           "type": 1,
           "thresholds": {
@@ -1750,7 +1762,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U7_XP1R2V_TH6C_VDDHTX",
+          "name": "SMB_L_U7_XP1R2V_TH6C_VDDHTX_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in5_input",
           "type": 1,
           "thresholds": {
@@ -1762,7 +1774,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U7_XP5R0V_SMB",
+          "name": "SMB_L_U7_XP5R0V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in6_input",
           "type": 1,
           "thresholds": {
@@ -1774,7 +1786,7 @@
           "compute": "(14.02/4.02)*@/1000"
         },
         {
-          "name": "SMB_L_U7_XP3R7V_SMB",
+          "name": "SMB_L_U7_XP3R7V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON2/in7_input",
           "type": 1,
           "thresholds": {
@@ -1786,7 +1798,7 @@
           "compute": "(8.04/4.02)*@/1000"
         },
         {
-          "name": "SMB_L_U53_XP2R2V_SMB",
+          "name": "SMB_L_U53_XP2R2V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in0_input",
           "type": 1,
           "thresholds": {
@@ -1798,7 +1810,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U53_XP1R8V_CPLD",
+          "name": "SMB_L_U53_XP1R8V_CPLD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in1_input",
           "type": 1,
           "thresholds": {
@@ -1810,7 +1822,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U53_XP1R8V_MAC_CLK_1",
+          "name": "SMB_L_U53_XP1R8V_MAC_CLK_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in2_input",
           "type": 1,
           "thresholds": {
@@ -1822,7 +1834,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U53_XP1R8V_MAC_CLK_2",
+          "name": "SMB_L_U53_XP1R8V_MAC_CLK_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in3_input",
           "type": 1,
           "thresholds": {
@@ -1834,7 +1846,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U53_XP1R8V_TH6C_VDDO",
+          "name": "SMB_L_U53_XP1R8V_TH6C_VDDO_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in4_input",
           "type": 1,
           "thresholds": {
@@ -1846,7 +1858,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U53_XP1R8V_SMB",
+          "name": "SMB_L_U53_XP1R8V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in5_input",
           "type": 1,
           "thresholds": {
@@ -1858,7 +1870,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_L_U53_XP3R3V_MAC_CLK_1",
+          "name": "SMB_L_U53_XP3R3V_MAC_CLK_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in6_input",
           "type": 1,
           "thresholds": {
@@ -1870,7 +1882,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_L_U53_XP3R3V_MAC_CLK_2",
+          "name": "SMB_L_U53_XP3R3V_MAC_CLK_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_L_VMON3/in7_input",
           "type": 1,
           "thresholds": {
@@ -2536,7 +2548,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP1R2V_SMB",
+          "name": "SMB_R_U5_XP1R2V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in0_input",
           "type": 1,
           "thresholds": {
@@ -2548,7 +2560,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP0R8V_TH6C_VDDA",
+          "name": "SMB_R_U5_XP0R8V_TH6C_VDDA_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in1_input",
           "type": 1,
           "thresholds": {
@@ -2560,7 +2572,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_0",
+          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_0_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in2_input",
           "type": 1,
           "thresholds": {
@@ -2572,7 +2584,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_1",
+          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in3_input",
           "type": 1,
           "thresholds": {
@@ -2584,7 +2596,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_2",
+          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in4_input",
           "type": 1,
           "thresholds": {
@@ -2596,7 +2608,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_3",
+          "name": "SMB_R_U5_XP0R9V_TH6C_PVDD_3_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in5_input",
           "type": 1,
           "thresholds": {
@@ -2608,7 +2620,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U5_XP3R3V_SMB",
+          "name": "SMB_R_U5_XP3R3V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in6_input",
           "type": 1,
           "thresholds": {
@@ -2620,7 +2632,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_R_U5_XP3R3V_POWER_STAGE",
+          "name": "SMB_R_U5_XP3R3V_POWER_STAGE_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON1/in7_input",
           "type": 1,
           "thresholds": {
@@ -2632,7 +2644,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_R_U7_XP1R5V_TH6C_PVDD",
+          "name": "SMB_R_U7_XP1R5V_TH6C_PVDD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in0_input",
           "type": 1,
           "thresholds": {
@@ -2644,7 +2656,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U7_XP1R5V_TH6C_RVDD_0",
+          "name": "SMB_R_U7_XP1R5V_TH6C_RVDD_0_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in1_input",
           "type": 1,
           "thresholds": {
@@ -2656,7 +2668,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U7_XP1R5V_TH6C_RVDD_1",
+          "name": "SMB_R_U7_XP1R5V_TH6C_RVDD_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in2_input",
           "type": 1,
           "thresholds": {
@@ -2668,7 +2680,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U7_XP1R5V_TH6C_AVDD",
+          "name": "SMB_R_U7_XP1R5V_TH6C_AVDD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in3_input",
           "type": 1,
           "thresholds": {
@@ -2680,7 +2692,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U7_XP1R5V_TH6C_PB_AVDD",
+          "name": "SMB_R_U7_XP1R5V_TH6C_PB_AVDD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in4_input",
           "type": 1,
           "thresholds": {
@@ -2692,7 +2704,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U7_XP1R2V_TH6C_VDDHTX",
+          "name": "SMB_R_U7_XP1R2V_TH6C_VDDHTX_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in5_input",
           "type": 1,
           "thresholds": {
@@ -2704,7 +2716,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U7_XP5R0V_SMB",
+          "name": "SMB_R_U7_XP5R0V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in6_input",
           "type": 1,
           "thresholds": {
@@ -2716,7 +2728,7 @@
           "compute": "3.487*@/1000"
         },
         {
-          "name": "SMB_R_U7_XP3R7V_SMB",
+          "name": "SMB_R_U7_XP3R7V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON2/in7_input",
           "type": 1,
           "thresholds": {
@@ -2728,7 +2740,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_R_U53_XP2R2V_SMB",
+          "name": "SMB_R_U53_XP2R2V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in0_input",
           "type": 1,
           "thresholds": {
@@ -2740,7 +2752,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U53_XP1R8V_CPLD",
+          "name": "SMB_R_U53_XP1R8V_CPLD_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in1_input",
           "type": 1,
           "thresholds": {
@@ -2752,7 +2764,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U53_XP1R8V_MAC_CLK_1",
+          "name": "SMB_R_U53_XP1R8V_MAC_CLK_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in2_input",
           "type": 1,
           "thresholds": {
@@ -2764,7 +2776,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U53_XP1R8V_MAC_CLK_2",
+          "name": "SMB_R_U53_XP1R8V_MAC_CLK_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in3_input",
           "type": 1,
           "thresholds": {
@@ -2776,7 +2788,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U53_XP1R8V_TH6C_VDDO",
+          "name": "SMB_R_U53_XP1R8V_TH6C_VDDO_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in4_input",
           "type": 1,
           "thresholds": {
@@ -2788,7 +2800,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U53_XP1R8V_SMB",
+          "name": "SMB_R_U53_XP1R8V_SMB_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in5_input",
           "type": 1,
           "thresholds": {
@@ -2800,7 +2812,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "SMB_R_U53_XP3R3V_MAC_CLK_1",
+          "name": "SMB_R_U53_XP3R3V_MAC_CLK_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in6_input",
           "type": 1,
           "thresholds": {
@@ -2812,7 +2824,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "SMB_R_U53_XP3R3V_MAC_CLK_2",
+          "name": "SMB_R_U53_XP3R3V_MAC_CLK_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/SMB_R_VMON3/in7_input",
           "type": 1,
           "thresholds": {
@@ -2872,7 +2884,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "OSFP_U46_XP3R3V_OSFP_1",
+          "name": "OSFP_U46_XP3R3V_OSFP_1_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VR/in2_input",
           "type": 1,
           "thresholds": {
@@ -2884,7 +2896,7 @@
           "compute": "3*@/1000"
         },
         {
-          "name": "OSFP_U46_XP3R3V_OSFP_2",
+          "name": "OSFP_U46_XP3R3V_OSFP_2_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VR/in3_input",
           "type": 1,
           "thresholds": {
@@ -2908,7 +2920,7 @@
           "compute": "@/1000"
         },
         {
-          "name": "OSFP_U239_XP12R0V",
+          "name": "OSFP_U239_XP12R0V_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in0_input",
           "type": 1,
           "thresholds": {
@@ -2920,7 +2932,7 @@
           "compute": "6*@/1000"
         },
         {
-          "name": "OSFP_U239_XP5R0V",
+          "name": "OSFP_U239_XP5R0V_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in1_input",
           "type": 1,
           "thresholds": {
@@ -2932,7 +2944,7 @@
           "compute": "3.005*@/1000"
         },
         {
-          "name": "OSFP_U239_XP3R3V_CPLD",
+          "name": "OSFP_U239_XP3R3V_CPLD_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in2_input",
           "type": 1,
           "thresholds": {
@@ -2944,7 +2956,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "OSFP_U239_XP3R3V_DOM",
+          "name": "OSFP_U239_XP3R3V_DOM_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in3_input",
           "type": 1,
           "thresholds": {
@@ -2956,7 +2968,7 @@
           "compute": "2*@/1000"
         },
         {
-          "name": "OSFP_U239_XP2R5V_DOM",
+          "name": "OSFP_U239_XP2R5V_DOM_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in4_input",
           "type": 1,
           "thresholds": {
@@ -2968,7 +2980,7 @@
           "compute": "1.497*@/1000"
         },
         {
-          "name": "OSFP_U239_XP1R1V_DOM",
+          "name": "OSFP_U239_XP1R1V_DOM_VOUT",
           "sysfsPath": "/run/devmap/sensors/OSFP_VMON/in5_input",
           "type": 1,
           "thresholds": {
