@@ -419,71 +419,71 @@
               "name": "pwr_brick1_pwrok",
               "regAddr": "0x0A",
               "bitOffset": 2,
-              "description": "Power brick 1 power good"
+              "description": "Power brick 1 power good. 0 fail, 1 good"
             },
             {
               "name": "pwr_brick2_pwrok",
               "regAddr": "0x0A",
               "bitOffset": 3,
-              "description": "Power brick 2 power good"
+              "description": "Power brick 2 power good. 0 fail, 1 good"
             },
             {
               "name": "pwr_brick3_pwrok",
               "regAddr": "0x0A",
               "bitOffset": 4,
-              "description": "Power brick 3 power good"
+              "description": "Power brick 3 power good. 0 fail, 1 good"
             },
             {
               "name": "pwr_brick4_pwrok",
               "regAddr": "0x0A",
               "bitOffset": 5,
-              "description": "Power brick 4 power good"
+              "description": "Power brick 4 power good. 0 fail, 1 good"
             },
             {
-              "name": "hs_51v_pwrok",
+              "name": "hs_pwrok",
               "regAddr": "0x0A",
               "bitOffset": 6,
-              "description": "Hot swap 51v power good"
+              "description": "Hot swap power good. 0 fail, 1 good"
             },
             {
               "name": "scm_to_mcb_pwrok0",
               "regAddr": "0x0C",
-              "description": "SCM to MCB power good 0"
+              "description": "SCM to MCB power good 0. 0 fail, 1 good"
             },
             {
               "name": "scm_to_mcb_pwrok1",
               "regAddr": "0x0C",
               "bitOffset": 1,
-              "description": "SCM to MCB power good 1"
+              "description": "SCM to MCB power good 1. 0 fail, 1 good"
             },
             {
               "name": "smb_l_to_mcb_pwrok",
               "regAddr": "0x0C",
               "bitOffset": 2,
-              "description": "SMB left to MCB power good"
+              "description": "SMB left to MCB power good. 0 fail, 1 good"
             },
             {
               "name": "smb_r_to_mcb_pwrok",
               "regAddr": "0x0C",
               "bitOffset": 3,
-              "description": "SMB right to MCB power good"
+              "description": "SMB right to MCB power good. 0 fail, 1 good"
             },
             {
               "name": "osfp_to_mcb_pwrok",
               "regAddr": "0x0C",
               "bitOffset": 4,
-              "description": "OSFP to MCB power good"
+              "description": "OSFP to MCB power good. 0 fail, 1 good"
             },
             {
               "name": "come_pwrok",
               "regAddr": "0x0D",
-              "description": "COMe power good"
+              "description": "COMe power good. 0 fail, 1 good"
             },
             {
               "name": "come_pch_pwrok",
               "regAddr": "0x0D",
               "bitOffset": 4,
-              "description": "COMe PCH power good"
+              "description": "COMe PCH power good. 0 fail, 1 good"
             }
           ]
         },

@@ -370,7 +370,7 @@
       "pmUnitName": "SCM",
       "sensors": [
         {
-          "name": "SCM_E1S_NVME_SSD",
+          "name": "SCM_E1S_NVME_SSD_TEMP",
           "sysfsPath": "/run/devmap/sensors/SCM_E1S_NVME_SSD/temp1_input",
           "type": 3,
           "thresholds": {
