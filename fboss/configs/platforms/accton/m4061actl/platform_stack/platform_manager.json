@@ -1005,7 +1005,7 @@
         {
           "busName": "INCOMING@3",
           "address": "0x33",
-          "kernelDeviceName": "fbg_smbcpld",
+          "kernelDeviceName": "m4061actl_smbcpld",
           "pmUnitScopedName": "SMB_R_CPLD",
           "cpldSysfsAttrs": [
             {
@@ -1249,7 +1249,7 @@
         {
           "busName": "INCOMING@3",
           "address": "0x33",
-          "kernelDeviceName": "fbg_smbcpld",
+          "kernelDeviceName": "m4061actl_smbcpld",
           "pmUnitScopedName": "SMB_L_CPLD",
           "cpldSysfsAttrs": [
             {

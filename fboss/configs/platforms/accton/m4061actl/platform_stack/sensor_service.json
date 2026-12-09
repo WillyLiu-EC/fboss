@@ -958,6 +958,15 @@
       "pmUnitName": "SMB_L",
       "sensors": [
         {
+          "name": "SMB_L_TH6C_TEMP",
+          "sysfsPath": "/run/devmap/cplds/SMB_L_CPLD/temp1_input",
+          "type": 3,
+          "thresholds": {
+            "upperCriticalVal": 85
+          },
+          "compute": "@/1000"
+        },
+        {
           "name": "SMB_L_U71_TEMP",
           "sysfsPath": "/run/devmap/sensors/SMB_L_TSENSOR1/temp1_input",
           "type": 3,
@@ -1899,6 +1908,15 @@
       "slotPath": "/SMB_R_SLOT@0",
       "pmUnitName": "SMB_R",
       "sensors": [
+        {
+          "name": "SMB_R_TH6C_TEMP",
+          "sysfsPath": "/run/devmap/cplds/SMB_R_CPLD/temp1_input",
+          "type": 3,
+          "thresholds": {
+            "upperCriticalVal": 85
+          },
+          "compute": "@/1000"
+        },
         {
           "name": "SMB_R_U71_TEMP",
           "sysfsPath": "/run/devmap/sensors/SMB_R_TSENSOR1/temp1_input",
@@ -3044,9 +3062,15 @@
   },
   "temperatureConfigs": [
     {
-      "name": "ASIC",
+      "name": "ASIC1",
       "temperatureSensorNames": [
-        "SMB_L_U38_XP0R8V_TH6C_VDDC_TEMP"
+        "SMB_L_TH6C_TEMP"
+      ]
+    },
+    {
+      "name": "ASIC2",
+      "temperatureSensorNames": [
+        "SMB_R_TH6C_TEMP"
       ]
     }
   ]
