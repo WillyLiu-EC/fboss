@@ -174,11 +174,6 @@
               "pmUnitScopedName": "MCB_GPIO_CHIP_1",
               "deviceName": "gpiochip",
               "csrOffset": "0x0400"
-            },
-            {
-              "pmUnitScopedName": "OSFP_DOM_GPIO_CHIP_1",
-              "deviceName": "gpiochip",
-              "csrOffset": "0x51000"
             }
           ],
           "spiMasterConfigs": [
@@ -1005,41 +1000,8 @@
         {
           "busName": "INCOMING@3",
           "address": "0x33",
-          "kernelDeviceName": "m4061actl_smbcpld",
-          "pmUnitScopedName": "SMB_R_CPLD",
-          "cpldSysfsAttrs": [
-            {
-              "name": "version_id",
-              "regAddr": "0x00",
-              "bitOffset": 4,
-              "numBits": 3,
-              "description": "Hardware version ID"
-            },
-            {
-              "name": "board_id",
-              "regAddr": "0x00",
-              "numBits": 3,
-              "description": "Board ID"
-            },
-            {
-              "name": "cpld_ver",
-              "regAddr": "0x01",
-              "numBits": 7,
-              "description": "CPLD major version"
-            },
-            {
-              "name": "cpld_minor_ver",
-              "regAddr": "0x02",
-              "numBits": 8,
-              "description": "CPLD minor version"
-            },
-            {
-              "name": "cpld_sub_ver",
-              "regAddr": "0x03",
-              "numBits": 8,
-              "description": "CPLD sub version"
-            }
-          ]
+          "kernelDeviceName": "th6_smbcpld",
+          "pmUnitScopedName": "SMB_R_CPLD"
         },
         {
           "busName": "INCOMING@4",
@@ -1249,41 +1211,8 @@
         {
           "busName": "INCOMING@3",
           "address": "0x33",
-          "kernelDeviceName": "m4061actl_smbcpld",
-          "pmUnitScopedName": "SMB_L_CPLD",
-          "cpldSysfsAttrs": [
-            {
-              "name": "version_id",
-              "regAddr": "0x00",
-              "bitOffset": 4,
-              "numBits": 3,
-              "description": "Hardware version ID"
-            },
-            {
-              "name": "board_id",
-              "regAddr": "0x00",
-              "numBits": 3,
-              "description": "Board ID"
-            },
-            {
-              "name": "cpld_ver",
-              "regAddr": "0x01",
-              "numBits": 7,
-              "description": "CPLD major version"
-            },
-            {
-              "name": "cpld_minor_ver",
-              "regAddr": "0x02",
-              "numBits": 8,
-              "description": "CPLD minor version"
-            },
-            {
-              "name": "cpld_sub_ver",
-              "regAddr": "0x03",
-              "numBits": 8,
-              "description": "CPLD sub version"
-            }
-          ]
+          "kernelDeviceName": "th6_smbcpld",
+          "pmUnitScopedName": "SMB_L_CPLD"
         },
         {
           "busName": "INCOMING@4",
@@ -1672,6 +1601,8 @@
     "/run/devmap/sensors/COME_VR5": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_VR5]",
     "/run/devmap/sensors/COME_TSENSOR1": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_TSENSOR1]",
     "/run/devmap/sensors/COME_TSENSOR2": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_TSENSOR2]",
+    "/run/devmap/sensors/SMB_L_CPLD": "/SMB_L_SLOT@0/[SMB_L_CPLD]",
+    "/run/devmap/sensors/SMB_R_CPLD": "/SMB_R_SLOT@0/[SMB_R_CPLD]",
     "/run/devmap/sensors/SMB_R_TSENSOR1": "/SMB_R_SLOT@0/[SMB_R_TSENSOR1]",
     "/run/devmap/sensors/SMB_R_TSENSOR2": "/SMB_R_SLOT@0/[SMB_R_TSENSOR2]",
     "/run/devmap/sensors/SMB_R_TSENSOR3": "/SMB_R_SLOT@0/[SMB_R_TSENSOR3]",
@@ -1738,7 +1669,6 @@
     "/run/devmap/inforoms/OSFP_DOM_INFO_ROM": "/[OSFP_DOM_INFO_ROM]",
     "/run/devmap/watchdogs/FAN_WATCHDOG": "/SCM_SLOT@0/[SCM_FAN_CPLD]",
     "/run/devmap/gpiochips/MCB_GPIO_CHIP_1": "/[MCB_GPIO_CHIP_1]",
-    "/run/devmap/gpiochips/OSFP_DOM_GPIO_CHIP_1": "/[OSFP_DOM_GPIO_CHIP_1]",
     "/run/devmap/flashes/MCB_SPI_MASTER_1_DEVICE_1": "/[MCB_SPI_MASTER_1_DEVICE_1]",
     "/run/devmap/flashes/MCB_SPI_MASTER_2_DEVICE_1": "/[MCB_SPI_MASTER_2_DEVICE_1]",
     "/run/devmap/flashes/MCB_SPI_MASTER_3_DEVICE_1": "/[MCB_SPI_MASTER_3_DEVICE_1]",

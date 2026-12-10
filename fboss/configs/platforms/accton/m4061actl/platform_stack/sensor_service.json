@@ -6,28 +6,6 @@
       "pmUnitName": "MCB",
       "sensors": [
         {
-          "name": "FAN1_RPM",
-          "sysfsPath": "/run/devmap/sensors/SCM_FAN_CPLD/fan1_input",
-          "type": 4,
-          "thresholds": {
-            "upperCriticalVal": 33000,
-            "maxAlarmVal": 30000,
-            "minAlarmVal": 3760,
-            "lowerCriticalVal": 3384
-          }
-        },
-        {
-          "name": "FAN2_RPM",
-          "sysfsPath": "/run/devmap/sensors/SCM_FAN_CPLD/fan2_input",
-          "type": 4,
-          "thresholds": {
-            "upperCriticalVal": 33000,
-            "maxAlarmVal": 30000,
-            "minAlarmVal": 3760,
-            "lowerCriticalVal": 3384
-          }
-        },
-        {
           "name": "MCB_U7_TEMP",
           "sysfsPath": "/run/devmap/sensors/MCB_TSENSOR1/temp1_input",
           "type": 3,
@@ -369,6 +347,28 @@
       "slotPath": "/SCM_SLOT@0",
       "pmUnitName": "SCM",
       "sensors": [
+        {
+          "name": "FAN1_RPM",
+          "sysfsPath": "/run/devmap/sensors/SCM_FAN_CPLD/fan1_input",
+          "type": 4,
+          "thresholds": {
+            "upperCriticalVal": 33000,
+            "maxAlarmVal": 30000,
+            "minAlarmVal": 3760,
+            "lowerCriticalVal": 3384
+          }
+        },
+        {
+          "name": "FAN2_RPM",
+          "sysfsPath": "/run/devmap/sensors/SCM_FAN_CPLD/fan2_input",
+          "type": 4,
+          "thresholds": {
+            "upperCriticalVal": 33000,
+            "maxAlarmVal": 30000,
+            "minAlarmVal": 3760,
+            "lowerCriticalVal": 3384
+          }
+        },
         {
           "name": "SCM_E1S_NVME_SSD_TEMP",
           "sysfsPath": "/run/devmap/sensors/SCM_E1S_NVME_SSD/temp1_input",
@@ -959,10 +959,11 @@
       "sensors": [
         {
           "name": "SMB_L_TH6C_TEMP",
-          "sysfsPath": "/run/devmap/cplds/SMB_L_CPLD/temp1_input",
+          "sysfsPath": "/run/devmap/sensors/SMB_L_CPLD/temp1_input",
           "type": 3,
           "thresholds": {
-            "upperCriticalVal": 85
+            "upperCriticalVal": 105,
+            "maxAlarmVal": 100
           },
           "compute": "@/1000"
         },
@@ -1910,10 +1911,11 @@
       "sensors": [
         {
           "name": "SMB_R_TH6C_TEMP",
-          "sysfsPath": "/run/devmap/cplds/SMB_R_CPLD/temp1_input",
+          "sysfsPath": "/run/devmap/sensors/SMB_R_CPLD/temp1_input",
           "type": 3,
           "thresholds": {
-            "upperCriticalVal": 85
+            "upperCriticalVal": 105,
+            "maxAlarmVal": 100
           },
           "compute": "@/1000"
         },
