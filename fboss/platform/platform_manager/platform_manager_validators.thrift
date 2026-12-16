@@ -21,6 +21,8 @@ const list<string> ALLOWED_PMUNIT_NAMES = [
   "MCB",
   "NETLAKE",
   "NETLAKE20",
+  "OCB_O",
+  "OCB_Q",
   "PDB",
   "PDB_L",
   "PDB_R",
