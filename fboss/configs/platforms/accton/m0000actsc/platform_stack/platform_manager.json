@@ -1,0 +1,1766 @@
+{
+  "platformName": "M0000ACTSC",
+  "rootPmUnitName": "MCB",
+  "rootSlotType": "MCB_SLOT",
+  "slotTypeConfigs": {
+    "MCB_SLOT": {
+      "numOutgoingI2cBuses": 0,
+      "idpromConfig": {
+        "busName": "CPU_BUS@0",
+        "address": "0x54",
+        "kernelDeviceName": "24c02"
+      },
+      "pmUnitName": "MCB"
+    },
+    "SCM_SLOT": {
+      "numOutgoingI2cBuses": 9,
+      "idpromConfig": {
+        "busName": "INCOMING@2",
+        "address": "0x54",
+        "kernelDeviceName": "24c64"
+      },
+      "pmUnitName": "SCM"
+    },
+    "RUNBMC_SLOT": {
+      "numOutgoingI2cBuses": 1,
+      "idpromConfig": {
+        "busName": "INCOMING@0",
+        "address": "0x51",
+        "kernelDeviceName": "24c64"
+      },
+      "pmUnitName": "BMC"
+    },
+    "SMB_R_SLOT": {
+      "numOutgoingI2cBuses": 7,
+      "idpromConfig": {
+        "busName": "INCOMING@3",
+        "address": "0x50",
+        "kernelDeviceName": "24c64"
+      },
+      "pmUnitName": "SMB_R"
+    },
+    "SMB_L_SLOT": {
+      "numOutgoingI2cBuses": 7,
+      "idpromConfig": {
+        "busName": "INCOMING@3",
+        "address": "0x50",
+        "kernelDeviceName": "24c64"
+      },
+      "pmUnitName": "SMB_L"
+    },
+    "COMESE_SLOT": {
+      "numOutgoingI2cBuses": 2,
+      "idpromConfig": {
+        "busName": "INCOMING@1",
+        "address": "0x56",
+        "kernelDeviceName": "24c128"
+      },
+      "pmUnitName": "NETLAKE"
+    },
+    "OSFP_SLOT": {
+      "numOutgoingI2cBuses": 3,
+      "idpromConfig": {
+        "busName": "INCOMING@0",
+        "address": "0x50",
+        "kernelDeviceName": "24c64"
+      },
+      "pmUnitName": "OCB_O"
+    },
+    "QSFP_SLOT": {
+      "numOutgoingI2cBuses": 2,
+      "idpromConfig": {
+        "busName": "INCOMING@0",
+        "address": "0x51",
+        "kernelDeviceName": "24c02"
+      },
+      "pmUnitName": "OCB_Q"
+    },
+    "FAN_SLOT": {
+      "numOutgoingI2cBuses": 0,
+      "pmUnitName": "FAN"
+    }
+  },
+  "i2cAdaptersFromCpu": [
+    "CPU_BUS@0"
+  ],
+  "versionedPmUnitConfigs": {
+    "NETLAKE": [
+      {
+        "pmUnitConfig": {
+          "pluggedInSlotType": "COMESE_SLOT",
+          "i2cDeviceConfigs": [
+            {
+              "busName": "INCOMING@0",
+              "address": "0x11",
+              "kernelDeviceName": "tda38640",
+              "pmUnitScopedName": "COME_VR1"
+            },
+            {
+              "busName": "INCOMING@0",
+              "address": "0x22",
+              "kernelDeviceName": "tda38640",
+              "pmUnitScopedName": "COME_VR2"
+            },
+            {
+              "busName": "INCOMING@0",
+              "address": "0x45",
+              "kernelDeviceName": "tda38640",
+              "pmUnitScopedName": "COME_VR3"
+            },
+            {
+              "busName": "INCOMING@0",
+              "address": "0x66",
+              "kernelDeviceName": "tda38640",
+              "pmUnitScopedName": "COME_VR4"
+            },
+            {
+              "busName": "INCOMING@0",
+              "address": "0x76",
+              "kernelDeviceName": "xdpe15284",
+              "pmUnitScopedName": "COME_VR5"
+            },
+            {
+              "busName": "INCOMING@1",
+              "address": "0x48",
+              "kernelDeviceName": "tmp75",
+              "pmUnitScopedName": "COME_TSENSOR1"
+            },
+            {
+              "busName": "INCOMING@1",
+              "address": "0x4a",
+              "kernelDeviceName": "tmp75",
+              "pmUnitScopedName": "COME_TSENSOR2"
+            }
+          ]
+        },
+        "productSubVersion": 1
+      }
+    ]
+  },
+  "pmUnitConfigs": {
+    "MCB": {
+      "pluggedInSlotType": "MCB_SLOT",
+      "embeddedSensorConfigs": [
+        {
+          "pmUnitScopedName": "CPU_CORE_TEMP",
+          "sysfsPath": "/sys/bus/platform/devices/coretemp.0"
+        }
+      ],
+      "pciDeviceConfigs": [
+        {
+          "pmUnitScopedName": "MCB_IOB",
+          "vendorId": "0x1d9b",
+          "deviceId": "0x0011",
+          "subSystemVendorId": "0x10ee",
+          "subSystemDeviceId": "0x0007",
+          "i2cAdapterBlockConfigs": [
+            {
+              "pmUnitScopedNamePrefix": "MCB_IOB_I2C_MASTER",
+              "deviceName": "iob_i2c_master",
+              "csrOffsetCalc": "0x4000 + ({adapterIndex} - {startAdapterIndex})*0x100",
+              "startAdapterIndex": 1,
+              "numAdapters": 34
+            },
+            {
+              "pmUnitScopedNamePrefix": "OSFP_DOM_I2C_MASTER",
+              "deviceName": "dom1_i2c_master",
+              "csrOffsetCalc": "0x52000 + ({adapterIndex} - {startAdapterIndex})*0x100",
+              "startAdapterIndex": 1,
+              "numAdapters": 40
+            }
+          ],
+          "gpioChipConfigs": [
+            {
+              "pmUnitScopedName": "MCB_GPIO_CHIP_1",
+              "deviceName": "gpiochip",
+              "csrOffset": "0x0400"
+            }
+          ],
+          "spiMasterConfigs": [
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_1",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10000",
+                "iobufOffset": "0x12000"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_1_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_2",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10080",
+                "iobufOffset": "0x12400"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_2_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_3",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10100",
+                "iobufOffset": "0x12800"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_3_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_4",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10180",
+                "iobufOffset": "0x12c00"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_4_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_5",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10200",
+                "iobufOffset": "0x13000"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_5_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_6",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10280",
+                "iobufOffset": "0x13400"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_6_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_7",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10300",
+                "iobufOffset": "0x13800"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_7_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            },
+            {
+              "fpgaIpBlockConfig": {
+                "pmUnitScopedName": "MCB_SPI_MASTER_8",
+                "deviceName": "spi_master",
+                "csrOffset": "0x10380",
+                "iobufOffset": "0x13c00"
+              },
+              "spiDeviceConfigs": [
+                {
+                  "pmUnitScopedName": "MCB_SPI_MASTER_8_DEVICE_1",
+                  "modalias": "spidev",
+                  "chipSelect": 0,
+                  "maxSpeedHz": 25000000
+                }
+              ]
+            }
+          ],
+          "xcvrCtrlBlockConfigs": [
+            {
+              "pmUnitScopedNamePrefix": "OSFP_DOM",
+              "deviceName": "xcvr_ctrl",
+              "csrOffsetCalc": "0x50200 + ({portNum} - {startPort})*0x4",
+              "numPorts": 38,
+              "startPort": 1
+            }
+          ],
+          "ledCtrlBlockConfigs": [
+            {
+              "pmUnitScopedNamePrefix": "MCB_LED",
+              "deviceName": "port_led",
+              "csrOffsetCalc": "0x50418 + ({portNum} - {startPort})*0x8 + ({ledNum} - 1)*0x4",
+              "numPorts": 36,
+              "ledPerPort": 2,
+              "startPort": 1
+            },
+            {
+              "pmUnitScopedNamePrefix": "MCB_LED",
+              "deviceName": "port_led",
+              "csrOffsetCalc": "0x50410 + ({portNum} - {startPort})*0x4",
+              "numPorts": 2,
+              "ledPerPort": 1,
+              "startPort": 37
+            }
+          ],
+          "infoRomConfigs": [
+            {
+              "pmUnitScopedName": "MCB_IOB_INFO_ROM",
+              "deviceName": "fpga_info_iob",
+              "csrOffset": "0x0000"
+            },
+            {
+              "pmUnitScopedName": "OSFP_DOM_INFO_ROM",
+              "deviceName": "fpga_info_dom",
+              "csrOffset": "0x50000"
+            }
+          ]
+        }
+      ],
+      "i2cDeviceConfigs": [
+        {
+          "busName": "MCB_IOB_I2C_MASTER_13",
+          "address": "0x48",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "MCB_TSENSOR1"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_13",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "MCB_TSENSOR2"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_14",
+          "address": "0x60",
+          "kernelDeviceName": "fbg_mcbcpld",
+          "pmUnitScopedName": "MCB_CPLD",
+          "cpldSysfsAttrs": [
+            {
+              "name": "version_id",
+              "regAddr": "0x00",
+              "bitOffset": 4,
+              "numBits": 3,
+              "description": "Hardware version ID"
+            },
+            {
+              "name": "board_id",
+              "regAddr": "0x00",
+              "numBits": 4,
+              "description": "Board ID"
+            },
+            {
+              "name": "cpld_ver",
+              "regAddr": "0x01",
+              "numBits": 7,
+              "description": "CPLD major version"
+            },
+            {
+              "name": "cpld_minor_ver",
+              "regAddr": "0x02",
+              "numBits": 8,
+              "description": "CPLD minor version"
+            },
+            {
+              "name": "cpld_sub_ver",
+              "regAddr": "0x03",
+              "numBits": 8,
+              "description": "CPLD sub version"
+            },
+            {
+              "name": "mcb_eeprom1_wp",
+              "mode": "rw",
+              "regAddr": "0x06",
+              "description": "MCB BIOS EEPROM write protect."
+            },
+            {
+              "name": "mcb_eeprom2_wp",
+              "mode": "rw",
+              "regAddr": "0x06",
+              "bitOffset": 1,
+              "description": "FBOSS EEPROM write protect."
+            },
+            {
+              "name": "pwr_brick1_pwrok",
+              "regAddr": "0x0A",
+              "bitOffset": 2,
+              "description": "Power brick 1 power good. 0 fail, 1 good"
+            },
+            {
+              "name": "pwr_brick2_pwrok",
+              "regAddr": "0x0A",
+              "bitOffset": 3,
+              "description": "Power brick 2 power good. 0 fail, 1 good"
+            },
+            {
+              "name": "pwr_brick3_pwrok",
+              "regAddr": "0x0A",
+              "bitOffset": 4,
+              "description": "Power brick 3 power good. 0 fail, 1 good"
+            },
+            {
+              "name": "pwr_brick4_pwrok",
+              "regAddr": "0x0A",
+              "bitOffset": 5,
+              "description": "Power brick 4 power good. 0 fail, 1 good"
+            },
+            {
+              "name": "hs_pwrok",
+              "regAddr": "0x0A",
+              "bitOffset": 6,
+              "description": "Hot swap power good. 0 fail, 1 good"
+            },
+            {
+              "name": "scm_to_mcb_pwrok0",
+              "regAddr": "0x0C",
+              "description": "SCM to MCB power good 0. 0 fail, 1 good"
+            },
+            {
+              "name": "scm_to_mcb_pwrok1",
+              "regAddr": "0x0C",
+              "bitOffset": 1,
+              "description": "SCM to MCB power good 1. 0 fail, 1 good"
+            },
+            {
+              "name": "smb_l_to_mcb_pwrok",
+              "regAddr": "0x0C",
+              "bitOffset": 2,
+              "description": "SMB left to MCB power good. 0 fail, 1 good"
+            },
+            {
+              "name": "smb_r_to_mcb_pwrok",
+              "regAddr": "0x0C",
+              "bitOffset": 3,
+              "description": "SMB right to MCB power good. 0 fail, 1 good"
+            },
+            {
+              "name": "osfp_to_mcb_pwrok",
+              "regAddr": "0x0C",
+              "bitOffset": 4,
+              "description": "OSFP to MCB power good. 0 fail, 1 good"
+            },
+            {
+              "name": "come_pwrok",
+              "regAddr": "0x0D",
+              "description": "COMe power good. 0 fail, 1 good"
+            },
+            {
+              "name": "come_pch_pwrok",
+              "regAddr": "0x0D",
+              "bitOffset": 4,
+              "description": "COMe PCH power good. 0 fail, 1 good"
+            }
+          ]
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_27",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "MCB_VMON"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_30",
+          "address": "0x66",
+          "kernelDeviceName": "adpm12200",
+          "pmUnitScopedName": "MCB_12V_PWRBRK1"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_30",
+          "address": "0x67",
+          "kernelDeviceName": "adpm12200",
+          "pmUnitScopedName": "MCB_12V_PWRBRK2"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_30",
+          "address": "0x68",
+          "kernelDeviceName": "adpm12200",
+          "pmUnitScopedName": "MCB_12V_PWRBRK3"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_30",
+          "address": "0x69",
+          "kernelDeviceName": "adpm12200",
+          "pmUnitScopedName": "MCB_12V_PWRBRK4"
+        },
+        {
+          "busName": "MCB_IOB_I2C_MASTER_31",
+          "address": "0x11",
+          "kernelDeviceName": "ltc4287",
+          "pmUnitScopedName": "MCB_51V_HOTSWAP"
+        }
+      ],
+      "outgoingSlotConfigs": {
+        "SCM_SLOT@0": {
+          "slotType": "SCM_SLOT",
+          "outgoingI2cBusNames": [
+            "MCB_IOB_I2C_MASTER_1",
+            "MCB_IOB_I2C_MASTER_2",
+            "MCB_IOB_I2C_MASTER_3",
+            "MCB_IOB_I2C_MASTER_15",
+            "MCB_IOB_I2C_MASTER_18",
+            "MCB_IOB_I2C_MASTER_19",
+            "MCB_IOB_I2C_MASTER_20",
+            "MCB_IOB_I2C_MASTER_25",
+            "MCB_IOB_I2C_MASTER_32"
+          ]
+        },
+        "SMB_R_SLOT@0": {
+          "slotType": "SMB_R_SLOT",
+          "outgoingI2cBusNames": [
+            "MCB_IOB_I2C_MASTER_4",
+            "MCB_IOB_I2C_MASTER_7",
+            "MCB_IOB_I2C_MASTER_8",
+            "MCB_IOB_I2C_MASTER_10",
+            "MCB_IOB_I2C_MASTER_11",
+            "MCB_IOB_I2C_MASTER_12",
+            "MCB_IOB_I2C_MASTER_23"
+          ]
+        },
+        "SMB_L_SLOT@0": {
+          "slotType": "SMB_L_SLOT",
+          "outgoingI2cBusNames": [
+            "MCB_IOB_I2C_MASTER_5",
+            "MCB_IOB_I2C_MASTER_6",
+            "MCB_IOB_I2C_MASTER_9",
+            "MCB_IOB_I2C_MASTER_16",
+            "MCB_IOB_I2C_MASTER_17",
+            "MCB_IOB_I2C_MASTER_21",
+            "MCB_IOB_I2C_MASTER_24"
+          ]
+        },
+        "OSFP_SLOT@0": {
+          "slotType": "OSFP_SLOT",
+          "outgoingI2cBusNames": [
+            "MCB_IOB_I2C_MASTER_22",
+            "OSFP_DOM_I2C_MASTER_39",
+            "OSFP_DOM_I2C_MASTER_40"
+          ]
+        }
+      }
+    },
+    "SCM": {
+      "pluggedInSlotType": "SCM_SLOT",
+      "embeddedSensorConfigs": [
+        {
+          "pmUnitScopedName": "SCM_E1S_NVME_SSD",
+          "sysfsPath": "/sys/class/nvme/nvme0"
+        }
+      ],
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@0",
+          "address": "0x70",
+          "kernelDeviceName": "pca9548",
+          "pmUnitScopedName": "SCM_MUX_A",
+          "numOutgoingChannels": 8
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x70",
+          "kernelDeviceName": "pca9546",
+          "pmUnitScopedName": "SCM_MUX_B",
+          "numOutgoingChannels": 4
+        },
+        {
+          "busName": "INCOMING@2",
+          "address": "0x35",
+          "kernelDeviceName": "m4061actl_scmcpld",
+          "pmUnitScopedName": "SCM_CPLD",
+          "cpldSysfsAttrs": [
+            {
+              "name": "version_id",
+              "regAddr": "0x00",
+              "bitOffset": 4,
+              "numBits": 3,
+              "description": "Hardware version ID"
+            },
+            {
+              "name": "board_id",
+              "regAddr": "0x00",
+              "numBits": 4,
+              "description": "Board ID"
+            },
+            {
+              "name": "cpld_ver",
+              "regAddr": "0x01",
+              "numBits": 7,
+              "description": "CPLD major version"
+            },
+            {
+              "name": "cpld_minor_ver",
+              "regAddr": "0x02",
+              "numBits": 8,
+              "description": "CPLD minor version"
+            },
+            {
+              "name": "cpld_sub_ver",
+              "regAddr": "0x03",
+              "numBits": 8,
+              "description": "CPLD sub version"
+            },
+            {
+              "name": "i210_rst",
+              "mode": "rw",
+              "regAddr": "0x0F",
+              "description": "I210 reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "come_sys_warm_rst",
+              "mode": "rw",
+              "regAddr": "0x0F",
+              "bitOffset": 1,
+              "description": "COMe system warm reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "bmc_lpc_rst",
+              "mode": "rw",
+              "regAddr": "0x0F",
+              "bitOffset": 3,
+              "description": "BMC LPC reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "come_sys_rst_btn",
+              "mode": "rw",
+              "regAddr": "0x0F",
+              "bitOffset": 6,
+              "description": "COMe system reset button. 0 reset, 1 normal"
+            },
+            {
+              "name": "rtc_rst",
+              "mode": "rw",
+              "regAddr": "0x10",
+              "description": "RTC reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "nvme_ssd_rst",
+              "mode": "rw",
+              "regAddr": "0x10",
+              "bitOffset": 3,
+              "description": "NVMe SSD reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "cpld_ucd_rst",
+              "mode": "rw",
+              "regAddr": "0x10",
+              "bitOffset": 4,
+              "description": "CPLD UCD reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "oob_rst",
+              "mode": "rw",
+              "regAddr": "0x10",
+              "bitOffset": 6,
+              "description": "OOB 88E6321 reset. 0 reset, 1 normal"
+            },
+            {
+              "name": "scm_hs_pwr_sta",
+              "regAddr": "0x21",
+              "bitOffset": 3,
+              "description": "SCM system power good status. 0 event, 1 normal"
+            },
+            {
+              "name": "scm_come_mod_sta",
+              "regAddr": "0x21",
+              "bitOffset": 5,
+              "description": "SCM COMe module status. 0 event, 1 normal"
+            },
+            {
+              "name": "bmc_mod_sta",
+              "regAddr": "0x21",
+              "bitOffset": 6,
+              "description": "BMC module status. 0 event, 1 normal"
+            },
+            {
+              "name": "sty_bmc_xp12r0v_sta",
+              "regAddr": "0x27",
+              "description": "STY BMC XP12R0V status. 0 fault, 1 normal"
+            },
+            {
+              "name": "usb_xp5r0v_sta",
+              "regAddr": "0x27",
+              "bitOffset": 3,
+              "description": "USB XP5R0V status. 0 fault, 1 normal"
+            },
+            {
+              "name": "sty_bmc_xp12r0v_pwrok",
+              "regAddr": "0x2A",
+              "description": "STY BMC XP12R0V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "sty_bmc_xp3r3v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 1,
+              "description": "STY BMC XP3R3V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "scm_xp3r3v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 2,
+              "description": "SCM XP3R3V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "i210_xp3r3v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 3,
+              "description": "I210 XP3R3V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "ssd_xp3r3v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 4,
+              "description": "SSD XP3R3V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "come_xp5r0v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 5,
+              "description": "COMe XP5R0V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "come_xp12r0v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 6,
+              "description": "COMe XP12R0V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "sty_oob_xp1r1v_pwrok",
+              "regAddr": "0x2A",
+              "bitOffset": 7,
+              "description": "STY OOB XP1R1V power good. 0 fail, 1 good"
+            },
+            {
+              "name": "pcie_gen4_los_sta",
+              "regAddr": "0x2D",
+              "bitOffset": 1,
+              "description": "PCIe Gen4 loss of signal status. 0 clock lost, 1 normal"
+            },
+            {
+              "name": "iob_i2c_scm_rdy_sta",
+              "regAddr": "0x2D",
+              "bitOffset": 5,
+              "description": "IOB I2C SCM ready status. 0 not ready, 1 ready"
+            },
+            {
+              "name": "rt_sta",
+              "regAddr": "0x2D",
+              "bitOffset": 6,
+              "description": "Retimer interrupt. 0 event, 1 normal"
+            },
+            {
+              "name": "i210_lan_wake_sta",
+              "regAddr": "0x2D",
+              "bitOffset": 7,
+              "description": "I210 LAN wake status. 0 wake, 1 normal"
+            },
+            {
+              "name": "scm_pwrok",
+              "regAddr": "0x30",
+              "bitOffset": 1,
+              "description": "SCM power good status. 0 fail, 1 good"
+            },
+            {
+              "name": "mcb_pwrok",
+              "regAddr": "0x30",
+              "bitOffset": 2,
+              "description": "MCB power good status. 0 fail, 1 good"
+            },
+            {
+              "name": "bmc_rdy_sta",
+              "regAddr": "0x30",
+              "bitOffset": 5,
+              "description": "BMC ready status. 0 not ready, 1 ready"
+            },
+            {
+              "name": "scm_eeprom_wp",
+              "mode": "rw",
+              "regAddr": "0xB1",
+              "description": "SCM EEPROM write protect."
+            },
+            {
+              "name": "oob_eeprom_sel",
+              "mode": "rw",
+              "regAddr": "0xB1",
+              "bitOffset": 1,
+              "description": "CPLD OOB select."
+            },
+            {
+              "name": "scm_chassis_eeprom_wp",
+              "mode": "rw",
+              "regAddr": "0xB1",
+              "bitOffset": 3,
+              "description": "SCM chassis EEPROM write protect."
+            }
+          ]
+        },
+        {
+          "busName": "INCOMING@2",
+          "address": "0x33",
+          "kernelDeviceName": "fbfancpld",
+          "pmUnitScopedName": "SCM_FAN_CPLD",
+          "isWatchdog": true,
+          "fanCpldConfig": {
+            "numFans": 2,
+            "pwmMax": 40,
+            "speedMultiplier": 150,
+            "hasLeds": true
+          }
+        },
+        {
+          "busName": "INCOMING@3",
+          "address": "0x53",
+          "kernelDeviceName": "24c64",
+          "pmUnitScopedName": "CHASSIS_EEPROM",
+          "isEeprom": true
+        },
+        {
+          "busName": "INCOMING@5",
+          "address": "0x4c",
+          "kernelDeviceName": "tps25990",
+          "pmUnitScopedName": "SCM_FAN1_EFUSE"
+        },
+        {
+          "busName": "INCOMING@6",
+          "address": "0x4c",
+          "kernelDeviceName": "tps25990",
+          "pmUnitScopedName": "SCM_FAN2_EFUSE"
+        },
+        {
+          "busName": "SCM_MUX_A@0",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SCM_VMON1",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "busName": "SCM_MUX_A@0",
+          "address": "0x37",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SCM_VMON2",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "busName": "SCM_MUX_A@1",
+          "address": "0x48",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "SCM_TSENSOR1"
+        },
+        {
+          "busName": "SCM_MUX_A@1",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "SCM_TSENSOR2"
+        },
+        {
+          "busName": "SCM_MUX_A@2",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SCM_VMON3"
+        },
+        {
+          "busName": "SCM_MUX_A@3",
+          "address": "0x4c",
+          "kernelDeviceName": "tps25990",
+          "pmUnitScopedName": "SCM_COME_EFUSE"
+        }
+      ],
+      "outgoingSlotConfigs": {
+        "FAN_SLOT@0": {
+          "slotType": "FAN_SLOT",
+          "presenceDetection": {
+            "sysfsFileHandle": {
+              "devicePath": "/SCM_SLOT@0/[SCM_FAN_CPLD]",
+              "presenceFileName": "fan1_present",
+              "desiredValue": 1
+            }
+          },
+          "outgoingI2cBusNames": []
+        },
+        "FAN_SLOT@1": {
+          "slotType": "FAN_SLOT",
+          "presenceDetection": {
+            "sysfsFileHandle": {
+              "devicePath": "/SCM_SLOT@0/[SCM_FAN_CPLD]",
+              "presenceFileName": "fan2_present",
+              "desiredValue": 1
+            }
+          },
+          "outgoingI2cBusNames": []
+        },
+        "RUNBMC_SLOT@0": {
+          "slotType": "RUNBMC_SLOT",
+          "outgoingI2cBusNames": [
+            "SCM_MUX_A@7"
+          ]
+        },
+        "COMESE_SLOT@0": {
+          "slotType": "COMESE_SLOT",
+          "outgoingI2cBusNames": [
+            "SCM_MUX_B@1",
+            "INCOMING@4"
+          ]
+        }
+      }
+    },
+    "BMC": {
+      "pluggedInSlotType": "RUNBMC_SLOT",
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@0",
+          "address": "0x4a",
+          "kernelDeviceName": "lm75b",
+          "pmUnitScopedName": "RUNBMC_TSENSOR"
+        }
+      ]
+    },
+    "SMB_R": {
+      "pluggedInSlotType": "SMB_R_SLOT",
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@1",
+          "address": "0x71",
+          "kernelDeviceName": "pca9548",
+          "pmUnitScopedName": "SMB_R_MUX_A",
+          "numOutgoingChannels": 8
+        },
+        {
+          "busName": "INCOMING@5",
+          "address": "0x71",
+          "kernelDeviceName": "pca9546",
+          "pmUnitScopedName": "SMB_R_MUX_B",
+          "numOutgoingChannels": 4
+        },
+        {
+          "busName": "INCOMING@2",
+          "address": "0x48",
+          "kernelDeviceName": "lm75b",
+          "pmUnitScopedName": "SMB_R_TSENSOR1"
+        },
+        {
+          "busName": "INCOMING@2",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp432",
+          "pmUnitScopedName": "SMB_R_TSENSOR3"
+        },
+        {
+          "busName": "INCOMING@3",
+          "address": "0x33",
+          "kernelDeviceName": "th6_smbcpld",
+          "pmUnitScopedName": "SMB_R_CPLD"
+        },
+        {
+          "busName": "INCOMING@4",
+          "address": "0x48",
+          "kernelDeviceName": "lm75b",
+          "pmUnitScopedName": "SMB_R_TSENSOR2"
+        },
+        {
+          "busName": "INCOMING@4",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp432",
+          "pmUnitScopedName": "SMB_R_TSENSOR4"
+        },
+        {
+          "busName": "INCOMING@5",
+          "address": "0x76",
+          "kernelDeviceName": "mp29816",
+          "pmUnitScopedName": "SMB_R_VR1"
+        },
+        {
+          "busName": "SMB_R_MUX_A@0",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR2"
+        },
+        {
+          "busName": "SMB_R_MUX_A@0",
+          "address": "0x30",
+          "kernelDeviceName": "max20830",
+          "pmUnitScopedName": "SMB_R_PWR_MON1"
+        },
+        {
+          "busName": "SMB_R_MUX_A@1",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR3"
+        },
+        {
+          "busName": "SMB_R_MUX_A@1",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3695",
+          "pmUnitScopedName": "SMB_R_VR4"
+        },
+        {
+          "busName": "SMB_R_MUX_A@2",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR5"
+        },
+        {
+          "busName": "SMB_R_MUX_A@2",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3695",
+          "pmUnitScopedName": "SMB_R_VR6"
+        },
+        {
+          "busName": "SMB_R_MUX_A@3",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR7"
+        },
+        {
+          "busName": "SMB_R_MUX_A@3",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3695",
+          "pmUnitScopedName": "SMB_R_VR8"
+        },
+        {
+          "busName": "SMB_R_MUX_A@4",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR9"
+        },
+        {
+          "busName": "SMB_R_MUX_A@4",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3690",
+          "pmUnitScopedName": "SMB_R_VR10"
+        },
+        {
+          "busName": "SMB_R_MUX_A@5",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR11"
+        },
+        {
+          "busName": "SMB_R_MUX_A@5",
+          "address": "0x30",
+          "kernelDeviceName": "max20830",
+          "pmUnitScopedName": "SMB_R_PWR_MON2"
+        },
+        {
+          "busName": "SMB_R_MUX_A@6",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR12"
+        },
+        {
+          "busName": "SMB_R_MUX_A@6",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3690",
+          "pmUnitScopedName": "SMB_R_VR13"
+        },
+        {
+          "busName": "SMB_R_MUX_A@7",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_R_VR14"
+        },
+        {
+          "busName": "SMB_R_MUX_A@7",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3690",
+          "pmUnitScopedName": "SMB_R_VR15"
+        },
+        {
+          "busName": "SMB_R_MUX_B@0",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SMB_R_VMON1",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "busName": "SMB_R_MUX_B@1",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SMB_R_VMON3",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "busName": "SMB_R_MUX_B@3",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SMB_R_VMON2",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "SMB_L": {
+      "pluggedInSlotType": "SMB_L_SLOT",
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@1",
+          "address": "0x71",
+          "kernelDeviceName": "pca9548",
+          "pmUnitScopedName": "SMB_L_MUX_A",
+          "numOutgoingChannels": 8
+        },
+        {
+          "busName": "INCOMING@5",
+          "address": "0x71",
+          "kernelDeviceName": "pca9546",
+          "pmUnitScopedName": "SMB_L_MUX_B",
+          "numOutgoingChannels": 4
+        },
+        {
+          "busName": "INCOMING@2",
+          "address": "0x48",
+          "kernelDeviceName": "lm75b",
+          "pmUnitScopedName": "SMB_L_TSENSOR1"
+        },
+        {
+          "busName": "INCOMING@2",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp432",
+          "pmUnitScopedName": "SMB_L_TSENSOR3"
+        },
+        {
+          "busName": "INCOMING@3",
+          "address": "0x33",
+          "kernelDeviceName": "th6_smbcpld",
+          "pmUnitScopedName": "SMB_L_CPLD"
+        },
+        {
+          "busName": "INCOMING@4",
+          "address": "0x48",
+          "kernelDeviceName": "lm75b",
+          "pmUnitScopedName": "SMB_L_TSENSOR2"
+        },
+        {
+          "busName": "INCOMING@4",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp432",
+          "pmUnitScopedName": "SMB_L_TSENSOR4"
+        },
+        {
+          "busName": "INCOMING@5",
+          "address": "0x76",
+          "kernelDeviceName": "mp29816",
+          "pmUnitScopedName": "SMB_L_VR1"
+        },
+        {
+          "busName": "SMB_L_MUX_A@0",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR2"
+        },
+        {
+          "busName": "SMB_L_MUX_A@0",
+          "address": "0x30",
+          "kernelDeviceName": "max20830",
+          "pmUnitScopedName": "SMB_L_PWR_MON1"
+        },
+        {
+          "busName": "SMB_L_MUX_A@1",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR3"
+        },
+        {
+          "busName": "SMB_L_MUX_A@1",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3695",
+          "pmUnitScopedName": "SMB_L_VR4"
+        },
+        {
+          "busName": "SMB_L_MUX_A@2",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR5"
+        },
+        {
+          "busName": "SMB_L_MUX_A@2",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3695",
+          "pmUnitScopedName": "SMB_L_VR6"
+        },
+        {
+          "busName": "SMB_L_MUX_A@3",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR7"
+        },
+        {
+          "busName": "SMB_L_MUX_A@3",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3695",
+          "pmUnitScopedName": "SMB_L_VR8"
+        },
+        {
+          "busName": "SMB_L_MUX_A@4",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR9"
+        },
+        {
+          "busName": "SMB_L_MUX_A@4",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3690",
+          "pmUnitScopedName": "SMB_L_VR10"
+        },
+        {
+          "busName": "SMB_L_MUX_A@5",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR11"
+        },
+        {
+          "busName": "SMB_L_MUX_A@5",
+          "address": "0x30",
+          "kernelDeviceName": "max20830",
+          "pmUnitScopedName": "SMB_L_PWR_MON2"
+        },
+        {
+          "busName": "SMB_L_MUX_A@6",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR12"
+        },
+        {
+          "busName": "SMB_L_MUX_A@6",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3690",
+          "pmUnitScopedName": "SMB_L_VR13"
+        },
+        {
+          "busName": "SMB_L_MUX_A@7",
+          "address": "0x70",
+          "kernelDeviceName": "mp2985",
+          "pmUnitScopedName": "SMB_L_VR14"
+        },
+        {
+          "busName": "SMB_L_MUX_A@7",
+          "address": "0x40",
+          "kernelDeviceName": "mpm3690",
+          "pmUnitScopedName": "SMB_L_VR15"
+        },
+        {
+          "busName": "SMB_L_MUX_B@0",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SMB_L_VMON1",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "busName": "SMB_L_MUX_B@1",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SMB_L_VMON3",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "busName": "SMB_L_MUX_B@3",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "SMB_L_VMON2",
+          "initRegSettings": [
+            {
+              "__comment__": [
+                "Set adc128d818 register 11 (Configuration Register, 0x0B) to 0x02 to enable Mode 1.",
+                "Per the adc128d818 datasheet, Mode 1 enables all eight analog input channels (IN0-IN7).",
+                "According to the hardware device table for this platform, all IN0-IN7 pins are populated and actively used",
+                "for voltage monitoring. Therefore Mode 1 is required to ensure the ADC samples all channels."
+              ],
+              "regOffset": 11,
+              "ioBuf": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "FAN": {
+      "pluggedInSlotType": "FAN_SLOT",
+      "i2cDeviceConfigs": [],
+      "outgoingSlotConfigs": {},
+      "pciDeviceConfigs": []
+    },
+    "NETLAKE": {
+      "pluggedInSlotType": "COMESE_SLOT",
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@0",
+          "address": "0x11",
+          "kernelDeviceName": "mp9941",
+          "pmUnitScopedName": "COME_VR1"
+        },
+        {
+          "busName": "INCOMING@0",
+          "address": "0x22",
+          "kernelDeviceName": "mp9941",
+          "pmUnitScopedName": "COME_VR2"
+        },
+        {
+          "busName": "INCOMING@0",
+          "address": "0x45",
+          "kernelDeviceName": "mp9941",
+          "pmUnitScopedName": "COME_VR3"
+        },
+        {
+          "busName": "INCOMING@0",
+          "address": "0x66",
+          "kernelDeviceName": "mp9941",
+          "pmUnitScopedName": "COME_VR4"
+        },
+        {
+          "busName": "INCOMING@0",
+          "address": "0x76",
+          "kernelDeviceName": "mp2993",
+          "pmUnitScopedName": "COME_VR5"
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x48",
+          "kernelDeviceName": "tmp75",
+          "pmUnitScopedName": "COME_TSENSOR1"
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x4a",
+          "kernelDeviceName": "tmp75",
+          "pmUnitScopedName": "COME_TSENSOR2"
+        }
+      ]
+    },
+    "OCB_O": {
+      "pluggedInSlotType": "OSFP_SLOT",
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@1",
+          "address": "0x70",
+          "kernelDeviceName": "pca9546",
+          "pmUnitScopedName": "OSFP_MUX",
+          "numOutgoingChannels": 4
+        },
+        {
+          "busName": "INCOMING@0",
+          "address": "0x33",
+          "kernelDeviceName": "fbg_piccpld",
+          "pmUnitScopedName": "OSFP_CPLD",
+          "cpldSysfsAttrs": [
+            {
+              "name": "version_id",
+              "regAddr": "0x00",
+              "bitOffset": 4,
+              "numBits": 4,
+              "description": "Hardware version ID"
+            },
+            {
+              "name": "board_id",
+              "regAddr": "0x00",
+              "numBits": 4,
+              "description": "Board ID"
+            },
+            {
+              "name": "cpld_ver",
+              "regAddr": "0x01",
+              "numBits": 7,
+              "description": "CPLD major version"
+            },
+            {
+              "name": "cpld_minor_ver",
+              "regAddr": "0x02",
+              "numBits": 8,
+              "description": "CPLD minor version"
+            },
+            {
+              "name": "cpld_sub_ver",
+              "regAddr": "0x03",
+              "numBits": 8,
+              "description": "CPLD sub version"
+            },
+            {
+              "name": "nfc_cpld_irq",
+              "regAddr": "0x14",
+              "bitOffset": 3,
+              "description": "NFC IRQ status. 0 interrupt, 1 not interrupt"
+            },
+            {
+              "name": "cpld_nfc_reset_l",
+              "mode": "rw",
+              "regAddr": "0xB0",
+              "bitOffset": 3,
+              "description": "NFC reset control. 0 reset, 1 not reset"
+            }
+          ]
+        },
+        {
+          "busName": "OSFP_MUX@0",
+          "address": "0x20",
+          "kernelDeviceName": "mp2891",
+          "pmUnitScopedName": "OSFP_VR"
+        },
+        {
+          "busName": "OSFP_MUX@1",
+          "address": "0x48",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "OSFP_TSENSOR1"
+        },
+        {
+          "busName": "OSFP_MUX@1",
+          "address": "0x4c",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "OSFP_TSENSOR2"
+        },
+        {
+          "busName": "OSFP_MUX@2",
+          "address": "0x1f",
+          "kernelDeviceName": "adc128d818",
+          "pmUnitScopedName": "OSFP_VMON"
+        }
+      ],
+      "outgoingSlotConfigs": {
+        "QSFP_SLOT@0": {
+          "slotType": "QSFP_SLOT",
+          "outgoingI2cBusNames": [
+            "OSFP_MUX@3",
+            "INCOMING@2"
+          ]
+        }
+      }
+    },
+    "OCB_Q": {
+      "pluggedInSlotType": "QSFP_SLOT",
+      "i2cDeviceConfigs": [
+        {
+          "busName": "INCOMING@0",
+          "address": "0x48",
+          "kernelDeviceName": "tmp1075",
+          "pmUnitScopedName": "QSFP_TSENSOR"
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x24",
+          "kernelDeviceName": "ds280df810",
+          "pmUnitScopedName": "QSFP_RETIMER1"
+        },
+        {
+          "busName": "INCOMING@1",
+          "address": "0x18",
+          "kernelDeviceName": "ds280df810",
+          "pmUnitScopedName": "QSFP_RETIMER2"
+        }
+      ]
+    }
+  },
+  "symbolicLinkToDevicePath": {
+    "/run/devmap/eeproms/MCB_EEPROM": "/[IDPROM]",
+    "/run/devmap/eeproms/SCM_EEPROM": "/SCM_SLOT@0/[IDPROM]",
+    "/run/devmap/eeproms/RUNBMC_EEPROM": "/SCM_SLOT@0/RUNBMC_SLOT@0/[IDPROM]",
+    "/run/devmap/eeproms/SMB_R_EEPROM": "/SMB_R_SLOT@0/[IDPROM]",
+    "/run/devmap/eeproms/SMB_L_EEPROM": "/SMB_L_SLOT@0/[IDPROM]",
+    "/run/devmap/eeproms/COME_EEPROM": "/SCM_SLOT@0/COMESE_SLOT@0/[IDPROM]",
+    "/run/devmap/eeproms/OSFP_EEPROM": "/OSFP_SLOT@0/[IDPROM]",
+    "/run/devmap/eeproms/CHASSIS_EEPROM": "/SCM_SLOT@0/[CHASSIS_EEPROM]",
+    "/run/devmap/eeproms/QSFP_EEPROM": "/OSFP_SLOT@0/QSFP_SLOT@0/[IDPROM]",
+    "/run/devmap/sensors/CPU_CORE_TEMP": "/[CPU_CORE_TEMP]",
+    "/run/devmap/sensors/MCB_TSENSOR1": "/[MCB_TSENSOR1]",
+    "/run/devmap/sensors/MCB_TSENSOR2": "/[MCB_TSENSOR2]",
+    "/run/devmap/sensors/MCB_VMON": "/[MCB_VMON]",
+    "/run/devmap/sensors/MCB_12V_PWRBRK1": "/[MCB_12V_PWRBRK1]",
+    "/run/devmap/sensors/MCB_12V_PWRBRK2": "/[MCB_12V_PWRBRK2]",
+    "/run/devmap/sensors/MCB_12V_PWRBRK3": "/[MCB_12V_PWRBRK3]",
+    "/run/devmap/sensors/MCB_12V_PWRBRK4": "/[MCB_12V_PWRBRK4]",
+    "/run/devmap/sensors/MCB_51V_HOTSWAP": "/[MCB_51V_HOTSWAP]",
+    "/run/devmap/sensors/SCM_E1S_NVME_SSD": "/SCM_SLOT@0/[SCM_E1S_NVME_SSD]",
+    "/run/devmap/sensors/SCM_FAN_CPLD": "/SCM_SLOT@0/[SCM_FAN_CPLD]",
+    "/run/devmap/sensors/SCM_FAN1_EFUSE": "/SCM_SLOT@0/[SCM_FAN1_EFUSE]",
+    "/run/devmap/sensors/SCM_FAN2_EFUSE": "/SCM_SLOT@0/[SCM_FAN2_EFUSE]",
+    "/run/devmap/sensors/SCM_VMON1": "/SCM_SLOT@0/[SCM_VMON1]",
+    "/run/devmap/sensors/SCM_VMON2": "/SCM_SLOT@0/[SCM_VMON2]",
+    "/run/devmap/sensors/SCM_VMON3": "/SCM_SLOT@0/[SCM_VMON3]",
+    "/run/devmap/sensors/SCM_TSENSOR1": "/SCM_SLOT@0/[SCM_TSENSOR1]",
+    "/run/devmap/sensors/SCM_TSENSOR2": "/SCM_SLOT@0/[SCM_TSENSOR2]",
+    "/run/devmap/sensors/SCM_COME_EFUSE": "/SCM_SLOT@0/[SCM_COME_EFUSE]",
+    "/run/devmap/sensors/RUNBMC_TSENSOR": "/SCM_SLOT@0/RUNBMC_SLOT@0/[RUNBMC_TSENSOR]",
+    "/run/devmap/sensors/COME_VR1": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_VR1]",
+    "/run/devmap/sensors/COME_VR2": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_VR2]",
+    "/run/devmap/sensors/COME_VR3": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_VR3]",
+    "/run/devmap/sensors/COME_VR4": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_VR4]",
+    "/run/devmap/sensors/COME_VR5": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_VR5]",
+    "/run/devmap/sensors/COME_TSENSOR1": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_TSENSOR1]",
+    "/run/devmap/sensors/COME_TSENSOR2": "/SCM_SLOT@0/COMESE_SLOT@0/[COME_TSENSOR2]",
+    "/run/devmap/sensors/SMB_L_CPLD": "/SMB_L_SLOT@0/[SMB_L_CPLD]",
+    "/run/devmap/sensors/SMB_R_CPLD": "/SMB_R_SLOT@0/[SMB_R_CPLD]",
+    "/run/devmap/sensors/SMB_R_TSENSOR1": "/SMB_R_SLOT@0/[SMB_R_TSENSOR1]",
+    "/run/devmap/sensors/SMB_R_TSENSOR2": "/SMB_R_SLOT@0/[SMB_R_TSENSOR2]",
+    "/run/devmap/sensors/SMB_R_TSENSOR3": "/SMB_R_SLOT@0/[SMB_R_TSENSOR3]",
+    "/run/devmap/sensors/SMB_R_TSENSOR4": "/SMB_R_SLOT@0/[SMB_R_TSENSOR4]",
+    "/run/devmap/sensors/SMB_R_VMON1": "/SMB_R_SLOT@0/[SMB_R_VMON1]",
+    "/run/devmap/sensors/SMB_R_VMON2": "/SMB_R_SLOT@0/[SMB_R_VMON2]",
+    "/run/devmap/sensors/SMB_R_VMON3": "/SMB_R_SLOT@0/[SMB_R_VMON3]",
+    "/run/devmap/sensors/SMB_R_VR1": "/SMB_R_SLOT@0/[SMB_R_VR1]",
+    "/run/devmap/sensors/SMB_R_VR2": "/SMB_R_SLOT@0/[SMB_R_VR2]",
+    "/run/devmap/sensors/SMB_R_VR3": "/SMB_R_SLOT@0/[SMB_R_VR3]",
+    "/run/devmap/sensors/SMB_R_VR4": "/SMB_R_SLOT@0/[SMB_R_VR4]",
+    "/run/devmap/sensors/SMB_R_VR5": "/SMB_R_SLOT@0/[SMB_R_VR5]",
+    "/run/devmap/sensors/SMB_R_VR6": "/SMB_R_SLOT@0/[SMB_R_VR6]",
+    "/run/devmap/sensors/SMB_R_VR7": "/SMB_R_SLOT@0/[SMB_R_VR7]",
+    "/run/devmap/sensors/SMB_R_VR8": "/SMB_R_SLOT@0/[SMB_R_VR8]",
+    "/run/devmap/sensors/SMB_R_VR9": "/SMB_R_SLOT@0/[SMB_R_VR9]",
+    "/run/devmap/sensors/SMB_R_VR10": "/SMB_R_SLOT@0/[SMB_R_VR10]",
+    "/run/devmap/sensors/SMB_R_VR11": "/SMB_R_SLOT@0/[SMB_R_VR11]",
+    "/run/devmap/sensors/SMB_R_VR12": "/SMB_R_SLOT@0/[SMB_R_VR12]",
+    "/run/devmap/sensors/SMB_R_VR13": "/SMB_R_SLOT@0/[SMB_R_VR13]",
+    "/run/devmap/sensors/SMB_R_VR14": "/SMB_R_SLOT@0/[SMB_R_VR14]",
+    "/run/devmap/sensors/SMB_R_VR15": "/SMB_R_SLOT@0/[SMB_R_VR15]",
+    "/run/devmap/sensors/SMB_R_PWR_MON1": "/SMB_R_SLOT@0/[SMB_R_PWR_MON1]",
+    "/run/devmap/sensors/SMB_R_PWR_MON2": "/SMB_R_SLOT@0/[SMB_R_PWR_MON2]",
+    "/run/devmap/sensors/SMB_L_TSENSOR1": "/SMB_L_SLOT@0/[SMB_L_TSENSOR1]",
+    "/run/devmap/sensors/SMB_L_TSENSOR2": "/SMB_L_SLOT@0/[SMB_L_TSENSOR2]",
+    "/run/devmap/sensors/SMB_L_TSENSOR3": "/SMB_L_SLOT@0/[SMB_L_TSENSOR3]",
+    "/run/devmap/sensors/SMB_L_TSENSOR4": "/SMB_L_SLOT@0/[SMB_L_TSENSOR4]",
+    "/run/devmap/sensors/SMB_L_VR1": "/SMB_L_SLOT@0/[SMB_L_VR1]",
+    "/run/devmap/sensors/SMB_L_VR2": "/SMB_L_SLOT@0/[SMB_L_VR2]",
+    "/run/devmap/sensors/SMB_L_VR3": "/SMB_L_SLOT@0/[SMB_L_VR3]",
+    "/run/devmap/sensors/SMB_L_VR4": "/SMB_L_SLOT@0/[SMB_L_VR4]",
+    "/run/devmap/sensors/SMB_L_VR5": "/SMB_L_SLOT@0/[SMB_L_VR5]",
+    "/run/devmap/sensors/SMB_L_VR6": "/SMB_L_SLOT@0/[SMB_L_VR6]",
+    "/run/devmap/sensors/SMB_L_VR7": "/SMB_L_SLOT@0/[SMB_L_VR7]",
+    "/run/devmap/sensors/SMB_L_VR8": "/SMB_L_SLOT@0/[SMB_L_VR8]",
+    "/run/devmap/sensors/SMB_L_VR9": "/SMB_L_SLOT@0/[SMB_L_VR9]",
+    "/run/devmap/sensors/SMB_L_VR10": "/SMB_L_SLOT@0/[SMB_L_VR10]",
+    "/run/devmap/sensors/SMB_L_VR11": "/SMB_L_SLOT@0/[SMB_L_VR11]",
+    "/run/devmap/sensors/SMB_L_VR12": "/SMB_L_SLOT@0/[SMB_L_VR12]",
+    "/run/devmap/sensors/SMB_L_VR13": "/SMB_L_SLOT@0/[SMB_L_VR13]",
+    "/run/devmap/sensors/SMB_L_VR14": "/SMB_L_SLOT@0/[SMB_L_VR14]",
+    "/run/devmap/sensors/SMB_L_VR15": "/SMB_L_SLOT@0/[SMB_L_VR15]",
+    "/run/devmap/sensors/SMB_L_PWR_MON1": "/SMB_L_SLOT@0/[SMB_L_PWR_MON1]",
+    "/run/devmap/sensors/SMB_L_PWR_MON2": "/SMB_L_SLOT@0/[SMB_L_PWR_MON2]",
+    "/run/devmap/sensors/SMB_L_VMON1": "/SMB_L_SLOT@0/[SMB_L_VMON1]",
+    "/run/devmap/sensors/SMB_L_VMON2": "/SMB_L_SLOT@0/[SMB_L_VMON2]",
+    "/run/devmap/sensors/SMB_L_VMON3": "/SMB_L_SLOT@0/[SMB_L_VMON3]",
+    "/run/devmap/sensors/OSFP_VR": "/OSFP_SLOT@0/[OSFP_VR]",
+    "/run/devmap/sensors/OSFP_TSENSOR1": "/OSFP_SLOT@0/[OSFP_TSENSOR1]",
+    "/run/devmap/sensors/OSFP_TSENSOR2": "/OSFP_SLOT@0/[OSFP_TSENSOR2]",
+    "/run/devmap/sensors/OSFP_VMON": "/OSFP_SLOT@0/[OSFP_VMON]",
+    "/run/devmap/sensors/QSFP_TSENSOR": "/OSFP_SLOT@0/QSFP_SLOT@0/[QSFP_TSENSOR]",
+    "/run/devmap/rtms/rtm_ctrl_1": "/OSFP_SLOT@0/QSFP_SLOT@0/[QSFP_RETIMER1]",
+    "/run/devmap/rtms/rtm_ctrl_2": "/OSFP_SLOT@0/QSFP_SLOT@0/[QSFP_RETIMER2]",
+    "/run/devmap/cplds/MCB_CPLD": "/[MCB_CPLD]",
+    "/run/devmap/cplds/SCM_CPLD": "/SCM_SLOT@0/[SCM_CPLD]",
+    "/run/devmap/cplds/SMB_R_CPLD": "/SMB_R_SLOT@0/[SMB_R_CPLD]",
+    "/run/devmap/cplds/SMB_L_CPLD": "/SMB_L_SLOT@0/[SMB_L_CPLD]",
+    "/run/devmap/cplds/OSFP_CPLD": "/OSFP_SLOT@0/[OSFP_CPLD]",
+    "/run/devmap/fpgas/MCB_IOB_INFO_ROM": "/[MCB_IOB_INFO_ROM]",
+    "/run/devmap/fpgas/OSFP_DOM_INFO_ROM": "/[OSFP_DOM_INFO_ROM]",
+    "/run/devmap/inforoms/MCB_IOB_INFO_ROM": "/[MCB_IOB_INFO_ROM]",
+    "/run/devmap/inforoms/OSFP_DOM_INFO_ROM": "/[OSFP_DOM_INFO_ROM]",
+    "/run/devmap/watchdogs/FAN_WATCHDOG": "/SCM_SLOT@0/[SCM_FAN_CPLD]",
+    "/run/devmap/gpiochips/MCB_GPIO_CHIP_1": "/[MCB_GPIO_CHIP_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_1_DEVICE_1": "/[MCB_SPI_MASTER_1_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_2_DEVICE_1": "/[MCB_SPI_MASTER_2_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_3_DEVICE_1": "/[MCB_SPI_MASTER_3_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_4_DEVICE_1": "/[MCB_SPI_MASTER_4_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_5_DEVICE_1": "/[MCB_SPI_MASTER_5_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_6_DEVICE_1": "/[MCB_SPI_MASTER_6_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_7_DEVICE_1": "/[MCB_SPI_MASTER_7_DEVICE_1]",
+    "/run/devmap/flashes/MCB_SPI_MASTER_8_DEVICE_1": "/[MCB_SPI_MASTER_8_DEVICE_1]",
+    "/run/devmap/xcvrs/xcvr_ctrl_1": "/[OSFP_DOM_XCVR_CTRL_PORT_1]",
+    "/run/devmap/xcvrs/xcvr_io_1": "/[OSFP_DOM_I2C_MASTER_1]",
+    "/run/devmap/xcvrs/xcvr_ctrl_2": "/[OSFP_DOM_XCVR_CTRL_PORT_2]",
+    "/run/devmap/xcvrs/xcvr_io_2": "/[OSFP_DOM_I2C_MASTER_2]",
+    "/run/devmap/xcvrs/xcvr_ctrl_3": "/[OSFP_DOM_XCVR_CTRL_PORT_3]",
+    "/run/devmap/xcvrs/xcvr_io_3": "/[OSFP_DOM_I2C_MASTER_3]",
+    "/run/devmap/xcvrs/xcvr_ctrl_4": "/[OSFP_DOM_XCVR_CTRL_PORT_4]",
+    "/run/devmap/xcvrs/xcvr_io_4": "/[OSFP_DOM_I2C_MASTER_4]",
+    "/run/devmap/xcvrs/xcvr_ctrl_5": "/[OSFP_DOM_XCVR_CTRL_PORT_5]",
+    "/run/devmap/xcvrs/xcvr_io_5": "/[OSFP_DOM_I2C_MASTER_5]",
+    "/run/devmap/xcvrs/xcvr_ctrl_6": "/[OSFP_DOM_XCVR_CTRL_PORT_6]",
+    "/run/devmap/xcvrs/xcvr_io_6": "/[OSFP_DOM_I2C_MASTER_6]",
+    "/run/devmap/xcvrs/xcvr_ctrl_7": "/[OSFP_DOM_XCVR_CTRL_PORT_7]",
+    "/run/devmap/xcvrs/xcvr_io_7": "/[OSFP_DOM_I2C_MASTER_7]",
+    "/run/devmap/xcvrs/xcvr_ctrl_8": "/[OSFP_DOM_XCVR_CTRL_PORT_8]",
+    "/run/devmap/xcvrs/xcvr_io_8": "/[OSFP_DOM_I2C_MASTER_8]",
+    "/run/devmap/xcvrs/xcvr_ctrl_9": "/[OSFP_DOM_XCVR_CTRL_PORT_9]",
+    "/run/devmap/xcvrs/xcvr_io_9": "/[OSFP_DOM_I2C_MASTER_9]",
+    "/run/devmap/xcvrs/xcvr_ctrl_10": "/[OSFP_DOM_XCVR_CTRL_PORT_10]",
+    "/run/devmap/xcvrs/xcvr_io_10": "/[OSFP_DOM_I2C_MASTER_10]",
+    "/run/devmap/xcvrs/xcvr_ctrl_11": "/[OSFP_DOM_XCVR_CTRL_PORT_11]",
+    "/run/devmap/xcvrs/xcvr_io_11": "/[OSFP_DOM_I2C_MASTER_11]",
+    "/run/devmap/xcvrs/xcvr_ctrl_12": "/[OSFP_DOM_XCVR_CTRL_PORT_12]",
+    "/run/devmap/xcvrs/xcvr_io_12": "/[OSFP_DOM_I2C_MASTER_12]",
+    "/run/devmap/xcvrs/xcvr_ctrl_13": "/[OSFP_DOM_XCVR_CTRL_PORT_13]",
+    "/run/devmap/xcvrs/xcvr_io_13": "/[OSFP_DOM_I2C_MASTER_13]",
+    "/run/devmap/xcvrs/xcvr_ctrl_14": "/[OSFP_DOM_XCVR_CTRL_PORT_14]",
+    "/run/devmap/xcvrs/xcvr_io_14": "/[OSFP_DOM_I2C_MASTER_14]",
+    "/run/devmap/xcvrs/xcvr_ctrl_15": "/[OSFP_DOM_XCVR_CTRL_PORT_15]",
+    "/run/devmap/xcvrs/xcvr_io_15": "/[OSFP_DOM_I2C_MASTER_15]",
+    "/run/devmap/xcvrs/xcvr_ctrl_16": "/[OSFP_DOM_XCVR_CTRL_PORT_16]",
+    "/run/devmap/xcvrs/xcvr_io_16": "/[OSFP_DOM_I2C_MASTER_16]",
+    "/run/devmap/xcvrs/xcvr_ctrl_17": "/[OSFP_DOM_XCVR_CTRL_PORT_17]",
+    "/run/devmap/xcvrs/xcvr_io_17": "/[OSFP_DOM_I2C_MASTER_17]",
+    "/run/devmap/xcvrs/xcvr_ctrl_18": "/[OSFP_DOM_XCVR_CTRL_PORT_18]",
+    "/run/devmap/xcvrs/xcvr_io_18": "/[OSFP_DOM_I2C_MASTER_18]",
+    "/run/devmap/xcvrs/xcvr_ctrl_19": "/[OSFP_DOM_XCVR_CTRL_PORT_19]",
+    "/run/devmap/xcvrs/xcvr_io_19": "/[OSFP_DOM_I2C_MASTER_19]",
+    "/run/devmap/xcvrs/xcvr_ctrl_20": "/[OSFP_DOM_XCVR_CTRL_PORT_20]",
+    "/run/devmap/xcvrs/xcvr_io_20": "/[OSFP_DOM_I2C_MASTER_20]",
+    "/run/devmap/xcvrs/xcvr_ctrl_21": "/[OSFP_DOM_XCVR_CTRL_PORT_21]",
+    "/run/devmap/xcvrs/xcvr_io_21": "/[OSFP_DOM_I2C_MASTER_21]",
+    "/run/devmap/xcvrs/xcvr_ctrl_22": "/[OSFP_DOM_XCVR_CTRL_PORT_22]",
+    "/run/devmap/xcvrs/xcvr_io_22": "/[OSFP_DOM_I2C_MASTER_22]",
+    "/run/devmap/xcvrs/xcvr_ctrl_23": "/[OSFP_DOM_XCVR_CTRL_PORT_23]",
+    "/run/devmap/xcvrs/xcvr_io_23": "/[OSFP_DOM_I2C_MASTER_23]",
+    "/run/devmap/xcvrs/xcvr_ctrl_24": "/[OSFP_DOM_XCVR_CTRL_PORT_24]",
+    "/run/devmap/xcvrs/xcvr_io_24": "/[OSFP_DOM_I2C_MASTER_24]",
+    "/run/devmap/xcvrs/xcvr_ctrl_25": "/[OSFP_DOM_XCVR_CTRL_PORT_25]",
+    "/run/devmap/xcvrs/xcvr_io_25": "/[OSFP_DOM_I2C_MASTER_25]",
+    "/run/devmap/xcvrs/xcvr_ctrl_26": "/[OSFP_DOM_XCVR_CTRL_PORT_26]",
+    "/run/devmap/xcvrs/xcvr_io_26": "/[OSFP_DOM_I2C_MASTER_26]",
+    "/run/devmap/xcvrs/xcvr_ctrl_27": "/[OSFP_DOM_XCVR_CTRL_PORT_27]",
+    "/run/devmap/xcvrs/xcvr_io_27": "/[OSFP_DOM_I2C_MASTER_27]",
+    "/run/devmap/xcvrs/xcvr_ctrl_28": "/[OSFP_DOM_XCVR_CTRL_PORT_28]",
+    "/run/devmap/xcvrs/xcvr_io_28": "/[OSFP_DOM_I2C_MASTER_28]",
+    "/run/devmap/xcvrs/xcvr_ctrl_29": "/[OSFP_DOM_XCVR_CTRL_PORT_29]",
+    "/run/devmap/xcvrs/xcvr_io_29": "/[OSFP_DOM_I2C_MASTER_29]",
+    "/run/devmap/xcvrs/xcvr_ctrl_30": "/[OSFP_DOM_XCVR_CTRL_PORT_30]",
+    "/run/devmap/xcvrs/xcvr_io_30": "/[OSFP_DOM_I2C_MASTER_30]",
+    "/run/devmap/xcvrs/xcvr_ctrl_31": "/[OSFP_DOM_XCVR_CTRL_PORT_31]",
+    "/run/devmap/xcvrs/xcvr_io_31": "/[OSFP_DOM_I2C_MASTER_31]",
+    "/run/devmap/xcvrs/xcvr_ctrl_32": "/[OSFP_DOM_XCVR_CTRL_PORT_32]",
+    "/run/devmap/xcvrs/xcvr_io_32": "/[OSFP_DOM_I2C_MASTER_32]",
+    "/run/devmap/xcvrs/xcvr_ctrl_33": "/[OSFP_DOM_XCVR_CTRL_PORT_33]",
+    "/run/devmap/xcvrs/xcvr_io_33": "/[OSFP_DOM_I2C_MASTER_33]",
+    "/run/devmap/xcvrs/xcvr_ctrl_34": "/[OSFP_DOM_XCVR_CTRL_PORT_34]",
+    "/run/devmap/xcvrs/xcvr_io_34": "/[OSFP_DOM_I2C_MASTER_34]",
+    "/run/devmap/xcvrs/xcvr_ctrl_35": "/[OSFP_DOM_XCVR_CTRL_PORT_35]",
+    "/run/devmap/xcvrs/xcvr_io_35": "/[OSFP_DOM_I2C_MASTER_35]",
+    "/run/devmap/xcvrs/xcvr_ctrl_36": "/[OSFP_DOM_XCVR_CTRL_PORT_36]",
+    "/run/devmap/xcvrs/xcvr_io_36": "/[OSFP_DOM_I2C_MASTER_36]",
+    "/run/devmap/xcvrs/xcvr_ctrl_37": "/[OSFP_DOM_XCVR_CTRL_PORT_37]",
+    "/run/devmap/xcvrs/xcvr_io_37": "/[OSFP_DOM_I2C_MASTER_37]",
+    "/run/devmap/xcvrs/xcvr_ctrl_38": "/[OSFP_DOM_XCVR_CTRL_PORT_38]",
+    "/run/devmap/xcvrs/xcvr_io_38": "/[OSFP_DOM_I2C_MASTER_38]"
+  },
+  "chassisEepromDevicePath": "/SCM_SLOT@0/[CHASSIS_EEPROM]",
+  "numXcvrs": 38,
+  "bspKmodsRpmName": "fboss_bsp_kmods",
+  "bspKmodsRpmVersion": "4.4.1-1",
+  "nonBspKmodsToLoad": [
+    "i2c_i801",
+    "spidev",
+    "ledtrig_timer"
+  ]
+}
