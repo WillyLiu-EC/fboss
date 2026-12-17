@@ -594,7 +594,7 @@
         {
           "busName": "INCOMING@2",
           "address": "0x35",
-          "kernelDeviceName": "m4061actl_scmcpld",
+          "kernelDeviceName": "m0000actsc_scmcpld",
           "pmUnitScopedName": "SCM_CPLD",
           "cpldSysfsAttrs": [
             {
